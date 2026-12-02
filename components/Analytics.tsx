@@ -1,4 +1,5 @@
 import Script from 'next/script';
+import { ClickTracking } from '@/components/ClickTracking';
 
 /**
  * Analytics opcional, escolhido por variável de ambiente no build.
@@ -26,13 +27,16 @@ export function Analytics() {
 
   if (umamiUrl && umamiId) {
     return (
-      <Script
-        src={umamiUrl}
-        data-website-id={umamiId}
-        data-domains={TRACKED_DOMAINS}
-        strategy="afterInteractive"
-        defer
-      />
+      <>
+        <Script
+          src={umamiUrl}
+          data-website-id={umamiId}
+          data-domains={TRACKED_DOMAINS}
+          strategy="afterInteractive"
+          defer
+        />
+        <ClickTracking />
+      </>
     );
   }
 
