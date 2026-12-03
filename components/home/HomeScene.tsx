@@ -497,21 +497,17 @@ function StackedScene() {
         </div>
         <div className="relative">
           <p className="font-mono text-eyebrow uppercase tracking-[0.3em] text-gold-200/80">{t.hero.kicker}</p>
+          {/* Título e subtítulo saem visíveis já no HTML estático. Este é o
+              hero do celular (e de todo visitante antes da hidratação): com
+              opacity 0 no SSR, o LCP esperava o JS do framer-motion carregar e
+              a animação terminar (4,5 s no PageSpeed mobile em 03/12). A
+              coreografia palavra a palavra continua na DesktopScene. */}
           <h1 className="mt-6 font-display font-light text-display text-bone-50">
-            <RevealText splitWords text={t.hero.titleA} delay={0.2} />
+            {t.hero.titleA}
             <br />
-            <em className="text-gold-300">
-              <RevealText splitWords text={t.hero.titleB} delay={0.45} />
-            </em>
+            <em className="text-gold-300">{t.hero.titleB}</em>
           </h1>
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.7, ease: EASE }}
-            className="mt-7 max-w-[32rem] text-body-lg text-bone-200/75"
-          >
-            {t.hero.subtitle}
-          </motion.p>
+          <p className="mt-7 max-w-[32rem] text-body-lg text-bone-200/75">{t.hero.subtitle}</p>
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
