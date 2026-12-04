@@ -17,7 +17,7 @@ import { products, type Product } from '@/lib/products';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { AppIcon } from '@/components/icons/AppIcon';
 import { IphoneFrame } from '@/components/device/IphoneFrame';
-import { SCREENS } from '@/components/device/screens';
+import { SCREENS } from '@/components/device/screens-familia';
 import { ShaderBackdrop } from '@/components/ShaderBackdrop';
 import { MagneticButton } from '@/components/MagneticButton';
 import { RevealText } from '@/components/RevealText';
@@ -42,14 +42,17 @@ const SCATTER = [
   { x: 91, y: 84, s: 0.94, r: 9 },
   { x: 63, y: 31, s: 0.86, r: 5 },
   { x: 83, y: 61, s: 0.74, r: -8 },
+  { x: 27, y: 6, s: 0.7, r: 8 },
+  { x: 49, y: 47, s: 0.64, r: -6 },
 ];
 
-const GRID_COLS = [12, 23, 34, 45, 56]; // vw
-const GRID_ROWS = [40, 66]; // vh
+const GRID_COLS = [14, 26, 38, 50]; // vw
+const GRID_ROWS = [36, 58, 80]; // vh
 /**
  * SCATTER e GRID_COLS × GRID_ROWS precisam comportar products.length: uma
- * posição faltando vira `undefined` e derruba a cena. A grade é 5×2 — ao
- * passar de dez produtos, acrescente uma linha em GRID_ROWS.
+ * posição faltando vira `undefined` e derruba a cena. A grade é 4×3 (doze
+ * produtos) — ao passar de doze, acrescente uma linha ou coluna e uma entrada
+ * em SCATTER.
  */
 const GRID = products.map((_, i) => ({
   x: GRID_COLS[i % GRID_COLS.length],
@@ -410,7 +413,7 @@ function PhoneContent({ active }: { active: Product | null }) {
   );
 }
 
-/** Tela inicial do iPhone em repouso — autorreferência: os mesmos 10 apps */
+/** Tela inicial do iPhone em repouso — autorreferência: os mesmos apps da grade */
 function PhoneHomeScreen({ visible }: { visible: boolean }) {
   const { t } = useLanguage();
   const [time, setTime] = useState('');
@@ -449,16 +452,16 @@ function PhoneHomeScreen({ visible }: { visible: boolean }) {
           {t.homescreen.phoneTag}
         </div>
       </div>
-      {/* Duas colunas por cinco linhas: os ícones ocupam a altura inteira da tela
+      {/* Três colunas por quatro linhas: os ícones ocupam a altura inteira da tela
           em vez de se amontoarem num bloco no rodapé. */}
       <div
         style={{
           flex: 1,
           marginTop: 30,
           marginBottom: 58,
-          padding: '0 34px',
+          padding: '0 22px',
           display: 'grid',
-          gridTemplateColumns: 'repeat(2, 1fr)',
+          gridTemplateColumns: 'repeat(3, 1fr)',
           gridAutoRows: '1fr',
           justifyItems: 'center',
           alignContent: 'stretch',

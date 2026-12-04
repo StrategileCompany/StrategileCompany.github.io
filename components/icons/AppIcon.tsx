@@ -243,6 +243,42 @@ function TranscribrGlyph(_: GlyphProps) {
   );
 }
 
+/** O Checo: o visto da marca, branco sobre o verde do app (#12B472 → #0A7A4C,
+ *  tokens de MARCA.md do Checkolino), com os olhos no traço longo e a moeda
+ *  âmbar da tarefa confirmada. */
+function CheckolinoGlyph(_: GlyphProps) {
+  return (
+    <g>
+      <path
+        d="M30 62 L50 82 L91 38"
+        fill="none"
+        stroke="#FFFFFF"
+        strokeWidth="17"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="63" cy="68" r="3.2" fill="#0A2318" />
+      <circle cx="74" cy="56" r="3.2" fill="#0A2318" />
+      <circle cx="88" cy="88" r="9" fill="#E8A317" />
+      <path d="M84.5 88 L87 90.5 L91.5 85.5" stroke="#FFFFFF" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+    </g>
+  );
+}
+
+/** Os dois blocos "R" e "I" sobre a faixa do dia, como no ícone real do
+ *  Rotina Infantil (menta, creme e rosa). */
+function RotinaInfantilGlyph(_: GlyphProps) {
+  return (
+    <g>
+      <rect x="22" y="30" width="34" height="34" rx="9" fill="#FFF1CC" />
+      <rect x="64" y="30" width="34" height="34" rx="9" fill="#FFD3DF" />
+      <text x="39" y="56" textAnchor="middle" fontSize="24" fontWeight="700" fill="#3C7BD9" fontFamily="-apple-system, BlinkMacSystemFont, sans-serif">R</text>
+      <text x="81" y="56" textAnchor="middle" fontSize="24" fontWeight="700" fill="#EE7F3A" fontFamily="-apple-system, BlinkMacSystemFont, sans-serif">I</text>
+      <rect x="35" y="76" width="50" height="7" rx="3.5" fill="#FFFFFF" />
+    </g>
+  );
+}
+
 const GLYPHS: Record<string, (p: GlyphProps) => JSX.Element> = {
   strategile: StrategileGlyph,
   tamarkado: TamarkadoGlyph,
@@ -254,6 +290,8 @@ const GLYPHS: Record<string, (p: GlyphProps) => JSX.Element> = {
   tantagrana: TantaGranaGlyph,
   '2afinder': FindrGlyph,
   transcribr: TranscribrGlyph,
+  checkolino: CheckolinoGlyph,
+  'rotina-infantil': RotinaInfantilGlyph,
 };
 
 export type AppIconProps = {

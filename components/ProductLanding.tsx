@@ -2,11 +2,11 @@
 
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { getAdjacentProducts, type Product } from '@/lib/products';
+import { getAdjacentProducts, productSiteHref, type Product } from '@/lib/products';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { AppIcon } from '@/components/icons/AppIcon';
 import { IphoneFrame } from '@/components/device/IphoneFrame';
-import { SCREENS } from '@/components/device/screens';
+import { SCREENS } from '@/components/device/screens-familia';
 import { RevealText } from '@/components/RevealText';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -16,6 +16,7 @@ export function ProductLanding({ product }: { product: Product }) {
   const copy = product.copy[locale];
   const { prev, next } = getAdjacentProducts(product.slug);
   const Screen = SCREENS[product.slug];
+  const siteHref = productSiteHref(product);
 
   return (
     <article className="relative bg-ink-950">
@@ -107,6 +108,30 @@ export function ProductLanding({ product }: { product: Product }) {
                 {t.product.status[product.status]}
               </span>
             </motion.div>
+
+            {/* Sem este botão a landing era beco sem saída: quem se interessava
+                pelo produto não tinha como chegar a ele. A origem vai na URL
+                (productSiteHref) e o clique vira o evento site_produto. */}
+            {siteHref && (
+              <motion.div
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.7, delay: 0.8, ease: EASE }}
+                className="mt-8"
+              >
+                <a
+                  href={siteHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-evento="site_produto"
+                  data-produto={product.slug}
+                  className="inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-body font-medium text-ink-950 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300/70"
+                  style={{ background: product.accent }}
+                >
+                  {locale === 'en' ? 'Visit' : 'Conhecer o'} {product.name} <span aria-hidden>↗</span>
+                </a>
+              </motion.div>
+            )}
           </div>
 
           <motion.div

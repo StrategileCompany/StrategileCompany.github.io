@@ -35,6 +35,12 @@ export type Product = {
   iconImage?: { src: string; mode: 'bleed' | 'glyph' };
   copy: Record<Locale, ProductCopy>;
   stack: string[];
+  /**
+   * Site público do produto. Quando existe, a landing ganha o botão "Conhecer"
+   * — sem ele, quem se interessa pelo produto não tem para onde ir. A origem
+   * (utm) é posta por productSiteHref, não aqui.
+   */
+  site?: string;
 };
 
 export const products: Product[] = [
@@ -469,8 +475,112 @@ export const products: Product[] = [
       },
     },
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Redis', 'MinIO', 'PWA'],
+    site: 'https://aitranscribr.com/',
+  },
+  {
+    slug: 'checkolino',
+    name: 'Checkolino',
+    category: {
+      pt: 'Tarefas de casa e mesada',
+      en: 'Chores & allowance',
+    },
+    platform: 'mobile',
+    status: 'production',
+    accent: '#12B472',
+    iconGradient: ['#12B472', '#0A7A4C'],
+    copy: {
+      pt: {
+        tagline: 'Tarefa feita, combinado cumprido.',
+        essence:
+          'App para a família em que as tarefas de casa viram a primeira renda da criança: o responsável define a rotina e o valor de cada tarefa, a criança marca, o responsável confirma e o saldo cresce.',
+        description: [
+          'A criança abre o app e já sabe o que é hoje. Cada tarefa tem horário, valor e som de conclusão — o lembrete é do app, não dos pais. Ela marca, o responsável confirma com um toque, e nada entra no saldo sem esse aval.',
+          'O saldo é a soma de um extrato de verdade, com data e origem de cada lançamento. Na vitrine, a criança vê o que já dá para comprar e quanto falta para o resto — e descobre sozinha que levar uma coisa é abrir mão das outras.',
+        ],
+        capabilities: [
+          'Rotina por dia da semana, com valor, horário e cronômetro por tarefa',
+          'Fila de confirmação para pai e mãe, no mesmo login em dois aparelhos',
+          'Extrato, vitrine de prêmios e modo estrela, moeda ou real',
+        ],
+        fact: 'O saldo nunca é um número editável: é sempre a soma do extrato, e o aparelho da criança fica travado na visão dela até o PIN do responsável.',
+      },
+      en: {
+        tagline: 'Chore done, deal kept.',
+        essence:
+          "A family app where household chores become a child's first income: the parent sets the routine and the value of each chore, the child checks it off, the parent confirms and the balance grows.",
+        description: [
+          'The child opens the app and already knows what today holds. Every chore has a time, a value and a completion sound — the reminder comes from the app, not the parents. The child checks it off, the parent confirms with one tap, and nothing reaches the balance without that approval.',
+          'The balance is the sum of a real ledger, with the date and source of every entry. In the reward shop the child sees what they can already buy and how much is left for the rest — and learns on their own that taking one thing means giving up the others.',
+        ],
+        capabilities: [
+          'A routine for each weekday, with value, time and a timer per chore',
+          'A confirmation queue for both parents, one login on two devices',
+          'Ledger, reward shop and star, coin or real-money mode',
+        ],
+        fact: "The balance is never an editable number: it is always the sum of the ledger, and the child's device stays locked to their view until the parent's PIN.",
+      },
+    },
+    stack: ['Flutter', 'Dart', 'iOS', 'Android'],
+    site: 'https://checkolino.vercel.app/',
+  },
+  {
+    slug: 'rotina-infantil',
+    name: 'Rotina Infantil',
+    category: {
+      pt: 'Rotina visual para crianças',
+      en: 'Visual routine for kids',
+    },
+    platform: 'mobile',
+    status: 'production',
+    accent: '#F06292',
+    iconGradient: ['#BDEBD8', '#A6DFC8'],
+    copy: {
+      pt: {
+        tagline: 'A criança enxerga o tempo. E segue o dia sozinha.',
+        essence:
+          'Quadro de rotina visual para crianças de 6 a 12 anos: o dia aparece em blocos do tamanho real de cada atividade, a criança inicia e conclui cada uma e ganha estrelas que viram prêmios e dinheiro nos potes.',
+        description: [
+          'A criança não erra a rotina por teimosia — erra porque não enxerga o tempo. No Rotina Infantil, dormir ocupa quase metade da faixa do dia e a TV é um bloco pequeno. Cada atividade tem sua hora e o botão Iniciar, e ninguém precisa repetir "falta pouco".',
+          'Os pais escolhem uma de cinco prioridades — disciplina, estudos, movimento, alimentação ou equilíbrio emocional — e o dia já vem montado para a faixa de idade, seguindo as medidas de sono, tela e atividade física das referências de saúde. As estrelas viram prêmios e se dividem em quatro potes.',
+        ],
+        capabilities: [
+          '15 rotinas prontas, por prioridade e faixa de idade, todas editáveis',
+          'Estrelas, prêmios e quatro potes: gastar, reserva, sementinha e dízimo',
+          'Mais de um filho, resumo da semana e área dos pais protegida',
+        ],
+        fact: 'As rotinas prontas já respeitam as medidas da Sociedade Brasileira de Pediatria e do Ministério da Saúde: a TV nunca passa de 1h15 e o bloco de sono fica entre 10h05 e 11h40.',
+      },
+      en: {
+        tagline: 'Kids see time. And follow the day on their own.',
+        essence:
+          'A visual routine board for kids aged 6 to 12: the day appears in blocks sized to each activity, the child starts and finishes each one and earns stars that turn into rewards and money in the jars.',
+        description: [
+          "Kids don't miss the routine out of stubbornness — they miss it because they can't see time. In Rotina Infantil, sleep fills almost half of the day's strip and TV is a small block. Every activity has its time and a Start button, and nobody has to keep saying \"almost there\".",
+          'Parents pick one of five priorities — discipline, study, movement, healthy eating or emotional balance — and the day comes ready for the age range, following the sleep, screen and physical-activity guidelines of health references. Stars become rewards and are split into four jars.',
+        ],
+        capabilities: [
+          '15 ready-made routines by priority and age range, all editable',
+          'Stars, rewards and four jars: spend, save, grow and give',
+          'Several children, a weekly summary and a protected parents area',
+        ],
+        fact: 'The ready-made routines follow Brazilian pediatric and health-ministry guidelines: TV never goes past 1h15 and the sleep block stays between 10h05 and 11h40.',
+      },
+    },
+    stack: ['React Native', 'Expo', 'iOS', 'Android'],
+    site: 'https://rotinainfantil.app.br/',
   },
 ];
+
+/** Endereço do site do produto com a origem marcada, para o painel de
+ *  crescimento separar as visitas que o portfólio manda a cada app. */
+export function productSiteHref(product: Product): string | undefined {
+  if (!product.site) return undefined;
+  const url = new URL(product.site);
+  url.searchParams.set('utm_source', 'strategilecompany');
+  url.searchParams.set('utm_medium', 'portfolio');
+  url.searchParams.set('utm_campaign', product.slug);
+  return url.toString();
+}
 
 export function getProductBySlug(slug: string): Product | undefined {
   return products.find((p) => p.slug === slug);
