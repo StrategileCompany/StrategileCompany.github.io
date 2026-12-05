@@ -86,6 +86,55 @@ export function ShaderBackdrop({ className }: { className?: string }) {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
+    // O shader só liga depois que a página terminou de carregar e o navegador
+    // ficou ocioso. Antes ele compilava e começava a desenhar a 30 fps junto
+    // com a hidratação, disputando a CPU do celular com o primeiro desenho do
+    // texto. O fundo é quase imperceptível, então ninguém nota a espera; até lá
+    // fica o fundo escuro do hero.
+    let stop: (() => void) | undefined;
+    let cancelled = false;
+    const cancelWait = afterLoadAndIdle(() => {
+      if (!cancelled) stop = startShader(canvas);
+    });
+    return () => {
+      cancelled = true;
+      cancelWait();
+      stop?.();
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden
+      className={className}
+      style={{ width: '100%', height: '100%', display: 'block' }}
+    />
+  );
+}
+
+/** Roda `fn` depois do evento load e de um momento ocioso. Devolve o cancelamento. */
+function afterLoadAndIdle(fn: () => void): () => void {
+  let idleId = 0;
+  let timeoutId = 0;
+  const schedule = () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      idleId = window.requestIdleCallback(fn, { timeout: 2500 });
+    } else {
+      timeoutId = window.setTimeout(fn, 600);
+    }
+  };
+  if (document.readyState === 'complete') schedule();
+  else window.addEventListener('load', schedule, { once: true });
+  return () => {
+    window.removeEventListener('load', schedule);
+    if (idleId) window.cancelIdleCallback(idleId);
+    if (timeoutId) window.clearTimeout(timeoutId);
+  };
+}
+
+/** Liga o WebGL no canvas e anima o campo. Devolve a função que desliga tudo. */
+function startShader(canvas: HTMLCanvasElement): (() => void) | undefined {
     const gl = canvas.getContext('webgl', {
       alpha: false,
       antialias: false,
@@ -178,14 +227,4 @@ export function ShaderBackdrop({ className }: { className?: string }) {
       document.removeEventListener('visibilitychange', onVis);
       gl.getExtension('WEBGL_lose_context')?.loseContext();
     };
-  }, []);
-
-  return (
-    <canvas
-      ref={canvasRef}
-      aria-hidden
-      className={className}
-      style={{ width: '100%', height: '100%', display: 'block' }}
-    />
-  );
 }
