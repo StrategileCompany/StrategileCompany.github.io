@@ -4,7 +4,7 @@
 
 ## Sobre
 
-Site institucional e portfólio da Strategile Company. Os 10 produtos do estúdio aparecem como
+Site institucional e portfólio da Strategile Company. Os 12 produtos do estúdio aparecem como
 ícones numa "tela inicial" de smartphone; o hover abre cada app num iPhone em CSS com telas
 reais reconstruídas; o clique abre a landing do produto. Next.js 14 estático (GitHub Pages),
 framer-motion + Lenis, bilíngue PT/EN com rota própria por idioma.

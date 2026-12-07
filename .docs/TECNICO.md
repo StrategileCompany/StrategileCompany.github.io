@@ -39,26 +39,32 @@ ficam só em `~/umami/.env` na VPS.
 local entraria na mesma conta, e o id público serviria para forjar tráfego de fora. O componente
 também aceita `NEXT_PUBLIC_GA_ID` (GA4) como alternativa, e não emite nada se nada for configurado.
 
+`components/ClickTracking.tsx` dá nome aos cliques (contato, produto, agentes, site do produto…)
+num único ouvinte do documento. O botão "Conhecer" da landing de cada produto leva ao site do app
+com `utm_source=strategilecompany&utm_medium=portfolio&utm_campaign=<slug>` (`productSiteHref`) e
+dispara o evento `site_produto` com o produto.
+
 Operação em `~/umami/README.md`. Backup do banco: diário às 07:58 por `~/scripts/cron/umami-backup.sh`, retenção 14 dias em `~/backups/umami` (T-009, concluído 2026-08-31).
 
 ## Arquitetura
 
 ```
-lib/products.ts            # fonte de verdade dos 10 produtos (cores reais, copy PT/EN, stack)
+lib/products.ts            # fonte de verdade dos 12 produtos (cores reais, copy PT/EN, stack, site)
 lib/site.ts                # host canônico, contatos, rotas e helper de hreflang
 lib/agentes.ts             # VITRINE_URL + 3 cartas estáticas PT/EN da divisão de agentes (sem fetch, sem preço)
 lib/i18n/                  # dicionário PT/EN + LanguageProvider (rota > localStorage > navigator)
 app/robots.ts, sitemap.ts  # SEO gerado a partir de lib/site.ts
 app/en/**                  # o site inteiro em inglês, com URL própria
-components/icons/AppIcon.tsx       # 10 ícones SVG autorais em squircle iOS
+components/icons/AppIcon.tsx       # 12 ícones SVG autorais em squircle iOS
 components/device/IphoneFrame.tsx  # frame de iPhone CSS (telas 390×844 escaladas via ResizeObserver)
 components/device/screens.tsx      # 10 telas-mock fiéis aos apps reais
+components/device/screens-familia.tsx  # Checkolino e Rotina Infantil + SCREENS com todas as telas
 components/home/HomeScene.tsx      # set-piece: hero + montagem da grade + iPhone interativo
 components/home/{Manifesto,Proof,Capabilities,Process,CtaSection}.tsx
 components/home/AgentesCallout.tsx # faixa + botão para /agentes entre Capabilities e Process
 components/agentes/AgentesPage.tsx # /agentes e /en/agentes: hero, pitch, cartas, CTA para a vitrine
 components/StructuredData.tsx      # JSON-LD Organization + WebSite
-components/ProductLanding.tsx      # landing por produto (/portfolio/[slug])
+components/ProductLanding.tsx      # landing por produto (/portfolio/[slug]), com botão para o site do app
 components/ShaderBackdrop.tsx      # fragment shader 2D (fbm simplex, ink+gold)
 scripts/fix-lang.mjs               # pós-build: <html lang="en"> nas páginas de /en
 ```
@@ -66,9 +72,12 @@ scripts/fix-lang.mjs               # pós-build: <html lang="en"> nas páginas d
 ## Gotchas
 
 - **A cena assume `products.length`.** `SCATTER` (posições do hero) precisa ter uma entrada por
-  produto, e `GRID_COLS × GRID_ROWS` precisa comportar todos. Hoje: 10 produtos, grade 5×2. Uma
-  posição faltando vira `undefined` e derruba a cena inteira. Ao passar de dez, acrescente uma
-  linha em `GRID_ROWS`.
+  produto, e `GRID_COLS × GRID_ROWS` precisa comportar todos. Hoje: 12 produtos, grade 4×3. Uma
+  posição faltando vira `undefined` e derruba a cena inteira. Ao passar de doze, acrescente uma
+  linha em `GRID_ROWS` (ou uma coluna) e uma entrada em `SCATTER`.
+- **Importe as telas de `screens-familia.tsx`**, não de `screens.tsx`: é ele que exporta o
+  `SCREENS` completo. `screens.tsx` passou do tamanho que as ferramentas de edição remota
+  aceitam, então telas novas entram num arquivo à parte e são somadas ali.
 - **HomeScene** decide entre `DesktopScene` (≥1024px, cena sticky de 250vh) e `StackedScene`
   (mobile/reduced-motion) após mount — o HTML SSG é o stacked.
 - **pointer-events na cena**: opacity 0 NÃO desliga pointer events. O hero CTA e o contêiner
@@ -86,4 +95,5 @@ scripts/fix-lang.mjs               # pós-build: <html lang="en"> nas páginas d
 - As cores de cada produto vêm do código-fonte REAL de cada app: Strategile ciano/slate,
   AppIgreja azul-Bíblia, SmartScan teal+dourado, TantaGrana verde Wise (#163300/#9FE870),
   TaMarkado azul→violeta, Xpid azul, Layer 1 midnight ciano, Roteiro navy/ciano/areia,
-  2aFinder laranja `--color-accent` + verde `--color-signal`, Transcribr papel #F6F3ED + âmbar #E2A03F.
+  2aFinder laranja `--color-accent` + verde `--color-signal`, Transcribr papel #F6F3ED + âmbar #E2A03F,
+  Checkolino verde #12B472/#0A7A4C + âmbar #E8A317, Rotina Infantil menta + creme + rosa.
