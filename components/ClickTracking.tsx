@@ -14,10 +14,12 @@ import { useEffect } from 'react';
  *   abrir_produto      /portfolio/<slug>/   (data: { produto, origem })
  *   agentes            /agentes/
  *   vitrine_agentes    vitrine externa dos agentes
+ *   site_produto       botão "Conhecer" da landing do produto (data: { produto, origem })
  *   link_externo       qualquer outro domínio (data: { destino })
  *
- * Um elemento pode forçar o nome com data-evento="...". Sem o script do Umami
- * carregado (preview local, bloqueador) a chamada simplesmente não acontece.
+ * Um elemento pode forçar o nome com data-evento="..." (e o produto com
+ * data-produto). Sem o script do Umami carregado (preview local, bloqueador)
+ * a chamada simplesmente não acontece.
  */
 
 type Umami = { track: (event: string, data?: Record<string, string>) => void };
@@ -57,7 +59,11 @@ export function ClickTracking() {
       if (!umami || !(e.target instanceof Element)) return;
       const marcado = e.target.closest('[data-evento]');
       if (marcado) {
-        umami.track(marcado.getAttribute('data-evento') || 'clique', { origem: origemDoClique(marcado) });
+        const produto = marcado.getAttribute('data-produto');
+        umami.track(marcado.getAttribute('data-evento') || 'clique', {
+          ...(produto ? { produto } : {}),
+          origem: origemDoClique(marcado),
+        });
         return;
       }
       const link = e.target.closest('a[href]');
