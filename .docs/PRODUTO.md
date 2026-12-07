@@ -5,7 +5,7 @@
 | Rota | Conteúdo |
 |---|---|
 | `/` | Hero coreografado → tela inicial interativa → manifesto → prova → capacidades → processo → contato |
-| `/portfolio` | Índice dos 10 produtos em grade de ícones, com a maturidade de cada um |
+| `/portfolio` | Índice dos 12 produtos em grade de ícones, com a maturidade de cada um |
 | `/portfolio/[slug]` | Landing por produto: ícone + tagline + iPhone com tela real, o que faz, capacidades, engenharia, stack, navegação prev/next |
 | `/en`, `/en/portfolio`, `/en/portfolio/[slug]` | O site inteiro em inglês, com URL própria e indexável |
 | `/agentes`, `/en/agentes` | [x] no ar desde 2026-09-16 (`https://www.strategilecompany.com.br/agentes/`, `/en/agentes/`) — divisão de agentes: pitch aprovado (T-019), 3 cartas estáticas sem preço (T-018), CTA único para a vitrine |
@@ -14,15 +14,15 @@
 
 ## Fluxos principais
 
-1. **Descoberta**: scroll no hero → ícones se montam na grade 5×2 → hover abre o app no iPhone →
-   clique abre a landing.
+1. **Descoberta**: scroll no hero → ícones se montam na grade 4×3 → hover abre o app no iPhone →
+   clique abre a landing → botão "Conhecer" leva ao site do app (quando ele tem um).
 2. **Mobile**: hero limpo → grade 3 colunas estilo tela inicial → tap abre a landing (sem hover).
 3. **Contato**: dois caminhos lado a lado — `mailto:strategilesoftware@gmail.com` e WhatsApp
    (`wa.me/5522997552969`, com mensagem pré-preenchida no idioma da página).
 4. **Idioma**: o toggle PT/EN navega entre `/` e `/en` — a rota é a autoridade sobre o idioma.
    Fora de `/en`, a preferência salva em localStorage e o idioma do navegador decidem.
 
-## Os 10 produtos (ordem da grade)
+## Os 12 produtos (ordem da grade)
 
 | # | Produto | Setor | Maturidade |
 |---|---|---|---|
@@ -36,6 +36,8 @@
 | 8 | TantaGrana | Finanças pessoais com IA | desenvolvimento |
 | 9 | 2aFinder | Comparador de preços LLM-first | produção |
 | 10 | Transcribr | Gravação e transcrição com IA | produção |
+| 11 | Checkolino | Tarefas de casa e mesada | produção |
+| 12 | Rotina Infantil | Rotina visual para crianças | produção |
 
 > **Layer 1 é o repositório `Rosetta`.** O nome público é sempre *Layer 1*; o repositório ainda
 > não foi renomeado. Não usar "Rosetta", "layerOne", "CAMADA" nem "Dataluz" no site.
@@ -65,7 +67,7 @@ Divisão comercial nova: a Strategile vende **agentes de IA que tocam setores in
 
 - **"Agentes" não entra na grade de ícones.** A cena assume `products.length`: `SCATTER` precisa
   de uma entrada por produto e `GRID_COLS × GRID_ROWS` precisa comportar todos — posição faltando
-  vira `undefined` e derruba a cena. É divisão de serviço, não 11º produto do portfólio.
+  vira `undefined` e derruba a cena. É divisão de serviço, não 13º produto do portfólio.
 - **Dados estáticos, não `fetch`.** `output: export` resolve `fetch` no build; VPS fora do ar
   viraria deploy quebrado. Além disso as 3 cartas de hoje têm preço `null` e atributo sem valor.
 - **Sem preço na subpágina** enquanto valer a regra de conteúdo abaixo (decisão do dono pendente,
