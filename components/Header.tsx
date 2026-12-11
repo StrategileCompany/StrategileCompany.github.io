@@ -41,7 +41,23 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <LangToggle />
+        <div className="flex items-center gap-2.5 sm:gap-3">
+          {/* No celular o menu some (hidden sm:flex) e o topo ficava sem nenhum
+              caminho para contato até o fim da página. Esta pílula fica fixa no
+              topo em toda tela; o ClickTracking conta como contato_whatsapp com
+              origem "topo". */}
+          {t.cta.whatsapp && (
+            <a
+              href={`https://wa.me/${t.cta.whatsapp}?text=${encodeURIComponent(t.cta.whatsappText)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-bone-50 px-3.5 py-1.5 text-eyebrow font-medium text-ink-950 transition-colors duration-200 hover:bg-gold-100"
+            >
+              {t.cta.whatsappLabel} <span aria-hidden>↗</span>
+            </a>
+          )}
+          <LangToggle />
+        </div>
       </div>
     </motion.header>
   );
