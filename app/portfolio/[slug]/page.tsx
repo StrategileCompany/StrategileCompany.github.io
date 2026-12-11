@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getProductBySlug, getProductSlugs } from '@/lib/products';
 import { ProductLanding } from '@/components/ProductLanding';
+import { ProductStructuredData } from '@/components/ProductStructuredData';
 import { absoluteUrl, alternatesFor, localePath } from '@/lib/site';
 
 type Props = { params: { slug: string } };
@@ -45,5 +46,10 @@ export function generateMetadata({ params }: Props): Metadata {
 export default function ProductPage({ params }: Props) {
   const product = getProductBySlug(params.slug);
   if (!product) notFound();
-  return <ProductLanding product={product} />;
+  return (
+    <>
+      <ProductStructuredData product={product} locale="pt" />
+      <ProductLanding product={product} />
+    </>
+  );
 }
