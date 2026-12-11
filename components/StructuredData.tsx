@@ -2,8 +2,23 @@ import { products } from '@/lib/products';
 import { CONTACT_EMAIL, CONTACT_WHATSAPP, SITE_URL, absoluteUrl } from '@/lib/site';
 
 /**
+ * Categoria schema.org de cada app. O padrão é BusinessApplication (sistemas de
+ * empresa); os apps de consumo ganham a categoria em que a loja os coloca, para
+ * o Google não ler Transcribr, Checkolino e Rotina Infantil como software B2B.
+ */
+const APPLICATION_CATEGORY: Record<string, string> = {
+  transcribr: 'UtilitiesApplication',
+  checkolino: 'LifestyleApplication',
+  'rotina-infantil': 'LifestyleApplication',
+  tantagrana: 'FinanceApplication',
+};
+
+/**
  * JSON-LD da organização e do site. Serve tanto para o rich result de marca no
  * Google quanto para agentes de IA que leem a página como dado, não como layout.
+ * Quando o app tem site próprio, `sameAs` diz ao Google que a página do
+ * portfólio e o site do app são a mesma coisa, o que passa autoridade da
+ * vitrine para o site que converte.
  */
 export function StructuredData() {
   const graph = [
@@ -32,9 +47,11 @@ export function StructuredData() {
         itemOffered: {
           '@type': 'SoftwareApplication',
           name: p.name,
-          applicationCategory: 'BusinessApplication',
+          applicationCategory: APPLICATION_CATEGORY[p.slug] ?? 'BusinessApplication',
           description: p.copy.pt.essence,
           url: absoluteUrl(`/portfolio/${p.slug}/`),
+          ...(p.site ? { sameAs: [p.site] } : {}),
+          publisher: { '@id': `${SITE_URL}/#organization` },
         },
       })),
     },
