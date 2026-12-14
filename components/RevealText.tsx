@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { m, useReducedMotion, type Variants } from 'framer-motion';
 import type { ReactNode } from 'react';
 import { cn } from '@/lib/cn';
 
@@ -57,7 +57,7 @@ export function RevealText({
               key={`${word}-${i}`}
               className="inline-block overflow-hidden align-bottom mr-[0.22em] last:mr-0"
             >
-              <motion.span
+              <m.span
                 custom={i}
                 initial={reduce ? 'visible' : 'hidden'}
                 animate="visible"
@@ -66,7 +66,7 @@ export function RevealText({
                 style={{ willChange: 'transform' }}
               >
                 {word}
-              </motion.span>
+              </m.span>
             </span>
           ))}
         </span>
@@ -75,7 +75,7 @@ export function RevealText({
   }
 
   return (
-    <motion.div
+    <m.div
       initial={reduce ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-80px' }}
@@ -83,6 +83,6 @@ export function RevealText({
       className={cn(className)}
     >
       <Component className="block">{children}</Component>
-    </motion.div>
+    </m.div>
   );
 }
