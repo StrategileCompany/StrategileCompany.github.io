@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { getAdjacentProducts, productSiteHref, type Product } from '@/lib/products';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { AppIcon } from '@/components/icons/AppIcon';
@@ -31,29 +31,29 @@ export function ProductLanding({ product }: { product: Product }) {
 
         <div className="container-editorial relative grid items-center gap-16 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE }}
               className="font-mono text-eyebrow uppercase tracking-[0.3em] text-bone-200/50"
             >
               {t.product.kicker} · {product.category[locale]}
-            </motion.div>
+            </m.div>
 
             <div className="mt-8 flex items-center gap-6">
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, scale: 0.7, rotate: -6 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 transition={{ type: 'spring', stiffness: 200, damping: 18, delay: 0.15 }}
               >
                 <AppIcon slug={product.slug} size={84} className="drop-shadow-[0_16px_32px_rgba(0,0,0,0.5)]" />
-              </motion.div>
+              </m.div>
               <h1 className="font-display font-light text-h1 text-bone-50">
                 <RevealText splitWords text={product.name} delay={0.2} />
               </h1>
             </div>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.4, ease: EASE }}
@@ -61,18 +61,18 @@ export function ProductLanding({ product }: { product: Product }) {
               style={{ color: product.accent }}
             >
               {copy.tagline}
-            </motion.p>
+            </m.p>
 
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: 0.55, ease: EASE }}
               className="mt-6 max-w-[52ch] text-body-lg leading-relaxed text-bone-200/75"
             >
               {copy.essence}
-            </motion.p>
+            </m.p>
 
-            <motion.div
+            <m.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, delay: 0.7, ease: EASE }}
@@ -107,13 +107,13 @@ export function ProductLanding({ product }: { product: Product }) {
                 />
                 {t.product.status[product.status]}
               </span>
-            </motion.div>
+            </m.div>
 
             {/* Sem este botão a landing era beco sem saída: quem se interessava
                 pelo produto não tinha como chegar a ele. A origem vai na URL
                 (productSiteHref) e o clique vira o evento site_produto. */}
             {siteHref && (
-              <motion.div
+              <m.div
                 initial={{ opacity: 0, y: 12 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.7, delay: 0.8, ease: EASE }}
@@ -130,11 +130,11 @@ export function ProductLanding({ product }: { product: Product }) {
                 >
                   {locale === 'en' ? 'Visit' : 'Conhecer o'} {product.name} <span aria-hidden>↗</span>
                 </a>
-              </motion.div>
+              </m.div>
             )}
           </div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 60 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ type: 'spring', stiffness: 70, damping: 18, delay: 0.35 }}
@@ -146,14 +146,14 @@ export function ProductLanding({ product }: { product: Product }) {
               style={{ background: `radial-gradient(circle, ${product.accent}2e 0%, transparent 68%)` }}
             />
             <IphoneFrame>{Screen ? <Screen /> : null}</IphoneFrame>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
       {/* ——— O que ele faz ——— */}
       <section className="px-6 py-20 sm:px-10 lg:py-28">
         <div className="container-editorial grid gap-12 lg:grid-cols-[0.35fr_0.65fr]">
-          <motion.h2
+          <m.h2
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
@@ -161,10 +161,10 @@ export function ProductLanding({ product }: { product: Product }) {
             className="font-display font-light text-h2 text-bone-50"
           >
             {t.product.whatItDoes}
-          </motion.h2>
+          </m.h2>
           <div className="space-y-6">
             {copy.description.map((paragraph, i) => (
-              <motion.p
+              <m.p
                 key={i}
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -173,7 +173,7 @@ export function ProductLanding({ product }: { product: Product }) {
                 className="max-w-[62ch] text-body-lg leading-relaxed text-bone-200/75"
               >
                 {paragraph}
-              </motion.p>
+              </m.p>
             ))}
           </div>
         </div>
@@ -183,7 +183,7 @@ export function ProductLanding({ product }: { product: Product }) {
       <section className="px-6 pb-24 sm:px-10 lg:pb-32">
         <div className="container-editorial grid gap-14 lg:grid-cols-2">
           <div>
-            <motion.p
+            <m.p
               initial={{ opacity: 0, y: 12 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
@@ -191,10 +191,10 @@ export function ProductLanding({ product }: { product: Product }) {
               className="font-mono text-eyebrow uppercase tracking-[0.3em] text-bone-200/50"
             >
               {t.product.capabilities}
-            </motion.p>
+            </m.p>
             <ul className="mt-7 space-y-0">
               {copy.capabilities.map((cap, i) => (
-                <motion.li
+                <m.li
                   key={cap}
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
@@ -204,14 +204,14 @@ export function ProductLanding({ product }: { product: Product }) {
                 >
                   <span aria-hidden className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full" style={{ background: product.accent }} />
                   <span className="text-body text-bone-200/80">{cap}</span>
-                </motion.li>
+                </m.li>
               ))}
             </ul>
           </div>
 
           <div className="space-y-10">
             <div>
-              <motion.p
+              <m.p
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
@@ -219,8 +219,8 @@ export function ProductLanding({ product }: { product: Product }) {
                 className="font-mono text-eyebrow uppercase tracking-[0.3em] text-bone-200/50"
               >
                 {t.product.engineering}
-              </motion.p>
-              <motion.blockquote
+              </m.p>
+              <m.blockquote
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
@@ -229,11 +229,11 @@ export function ProductLanding({ product }: { product: Product }) {
                 style={{ borderColor: `${product.accent}66` }}
               >
                 {copy.fact}
-              </motion.blockquote>
+              </m.blockquote>
             </div>
 
             <div>
-              <motion.p
+              <m.p
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
@@ -241,8 +241,8 @@ export function ProductLanding({ product }: { product: Product }) {
                 className="font-mono text-eyebrow uppercase tracking-[0.3em] text-bone-200/50"
               >
                 {t.product.stack}
-              </motion.p>
-              <motion.div
+              </m.p>
+              <m.div
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
@@ -257,7 +257,7 @@ export function ProductLanding({ product }: { product: Product }) {
                     {tech}
                   </span>
                 ))}
-              </motion.div>
+              </m.div>
             </div>
           </div>
         </div>
