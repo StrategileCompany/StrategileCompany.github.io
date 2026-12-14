@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -11,7 +11,7 @@ export function Capabilities() {
   return (
     <section className="relative bg-ink-950 px-6 pb-32 sm:px-10 lg:pb-44">
       <div className="container-editorial">
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -19,8 +19,8 @@ export function Capabilities() {
           className="font-mono text-eyebrow uppercase tracking-[0.35em] text-gold-200/70"
         >
           {t.capabilities.kicker}
-        </motion.p>
-        <motion.h2
+        </m.p>
+        <m.h2
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -28,11 +28,11 @@ export function Capabilities() {
           className="mt-5 font-display font-light text-h2 text-bone-50"
         >
           {t.capabilities.title}
-        </motion.h2>
+        </m.h2>
 
         <div className="mt-14 grid gap-x-12 gap-y-0 lg:grid-cols-2">
           {t.capabilities.items.map((item, i) => (
-            <motion.div
+            <m.div
               key={item.title}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -51,7 +51,7 @@ export function Capabilities() {
                   {item.detail}
                 </p>
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
