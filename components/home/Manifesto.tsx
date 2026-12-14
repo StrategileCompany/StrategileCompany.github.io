@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { RevealText } from '@/components/RevealText';
 
@@ -15,7 +15,7 @@ export function Manifesto() {
   return (
     <section id="estudio" className="relative bg-ink-950 px-6 py-32 sm:px-10 lg:py-44">
       <div className="container-editorial">
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -23,9 +23,9 @@ export function Manifesto() {
           className="font-mono text-eyebrow uppercase tracking-[0.35em] text-gold-200/70"
         >
           {t.manifesto.kicker}
-        </motion.p>
+        </m.p>
 
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -33,7 +33,7 @@ export function Manifesto() {
           className="mt-10 font-mono text-caption uppercase tracking-[0.22em] text-bone-200/55"
         >
           {t.manifesto.fields}
-        </motion.p>
+        </m.p>
 
         <h2 className="mt-6 max-w-[24ch] font-display font-light text-h1 leading-[1.08] text-bone-50">
           <RevealText splitWords text={t.manifesto.statementA} />{' '}
@@ -45,7 +45,7 @@ export function Manifesto() {
 
         <div className="mt-16 grid gap-y-6 sm:grid-cols-3 sm:gap-x-10">
           {t.manifesto.lines.map((line, i) => (
-            <motion.div
+            <m.div
               key={line}
               initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -55,7 +55,7 @@ export function Manifesto() {
             >
               <span className="font-mono text-micro text-gold-300/70">0{i + 1}</span>
               <p className="mt-2 text-body text-bone-200/80">{line}</p>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </div>
