@@ -6,7 +6,7 @@ import { CONTACT_EMAIL, CONTACT_WHATSAPP, SITE_URL, absoluteUrl } from '@/lib/si
  * empresa); os apps de consumo ganham a categoria em que a loja os coloca, para
  * o Google não ler Transcribr, Checkolino e Rotina Infantil como software B2B.
  */
-const APPLICATION_CATEGORY: Record<string, string> = {
+export const APPLICATION_CATEGORY: Record<string, string> = {
   transcribr: 'UtilitiesApplication',
   checkolino: 'LifestyleApplication',
   'rotina-infantil': 'LifestyleApplication',
