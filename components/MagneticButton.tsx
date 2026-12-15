@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
+import { m, useMotionValue, useReducedMotion, useSpring } from 'framer-motion';
 import { useRef, type ReactNode, type MouseEvent } from 'react';
 
 type Props = {
@@ -40,13 +40,13 @@ export function MagneticButton({ children, className, strength = 0.32, onClick, 
   };
 
   const inner = (
-    <motion.span style={{ x: cx, y: cy, display: 'inline-flex', alignItems: 'center', gap: '0.5em' }}>
+    <m.span style={{ x: cx, y: cy, display: 'inline-flex', alignItems: 'center', gap: '0.5em' }}>
       {children}
-    </motion.span>
+    </m.span>
   );
 
   return (
-    <motion.div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} style={{ x: sx, y: sy }} className="inline-block">
+    <m.div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} style={{ x: sx, y: sy }} className="inline-block">
       {href ? (
         <a href={href} className={className} aria-label={ariaLabel} onClick={onClick}>
           {inner}
@@ -56,6 +56,6 @@ export function MagneticButton({ children, className, strength = 0.32, onClick, 
           {inner}
         </button>
       )}
-    </motion.div>
+    </m.div>
   );
 }

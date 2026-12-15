@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { MagneticButton } from '@/components/MagneticButton';
 
@@ -18,7 +18,7 @@ export function AgentesCallout() {
   return (
     <section id="agentes" className="relative bg-ink-950 px-6 pb-32 sm:px-10 lg:pb-44">
       <div className="container-editorial">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
@@ -49,7 +49,7 @@ export function AgentesCallout() {
               {t.homeAgentes.action} <span aria-hidden>→</span>
             </MagneticButton>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { MagneticButton } from '@/components/MagneticButton';
 import { RevealText } from '@/components/RevealText';
@@ -19,7 +19,7 @@ export function CtaSection() {
         style={{ background: 'radial-gradient(ellipse, #C9A96B 0%, transparent 65%)' }}
       />
       <div className="container-editorial relative text-center">
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -27,13 +27,13 @@ export function CtaSection() {
           className="font-mono text-eyebrow uppercase tracking-[0.35em] text-gold-200/70"
         >
           {t.cta.kicker}
-        </motion.p>
+        </m.p>
 
         <h2 className="mx-auto mt-8 max-w-[20ch] font-display font-light text-h1 text-bone-50">
           <RevealText splitWords text={t.cta.title} />
         </h2>
 
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
@@ -41,9 +41,9 @@ export function CtaSection() {
           className="mx-auto mt-7 max-w-[44ch] text-body-lg text-bone-200/70"
         >
           {t.cta.body}
-        </motion.p>
+        </m.p>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
@@ -69,7 +69,7 @@ export function CtaSection() {
             )}
           </div>
           <div className="mt-6 font-mono text-caption text-bone-200/45">{t.cta.email}</div>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

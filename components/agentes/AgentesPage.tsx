@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { agentExamples, VITRINE_URL } from '@/lib/agentes';
 import { MagneticButton } from '@/components/MagneticButton';
@@ -31,25 +31,25 @@ export function AgentesPage() {
           style={{ background: 'radial-gradient(ellipse, #C9A96B 0%, transparent 68%)' }}
         />
         <div className="container-editorial relative">
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, ease: EASE }}
             className="font-mono text-eyebrow uppercase tracking-[0.3em] text-gold-200/70"
           >
             {copy.kicker}
-          </motion.p>
+          </m.p>
           <h1 className="mt-8 max-w-[16ch] font-display font-light text-h1 text-bone-50">
             <RevealText splitWords text={copy.title} delay={0.1} />
           </h1>
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45, ease: EASE }}
             className="mt-7 max-w-[52ch] text-body-lg leading-relaxed text-bone-200/75"
           >
             {copy.lead}
-          </motion.p>
+          </m.p>
         </div>
       </section>
 
@@ -58,7 +58,7 @@ export function AgentesPage() {
         <div className="container-editorial">
           <div className="grid gap-10 border-t border-bone-100/10 pt-10 lg:grid-cols-2 lg:gap-16">
             {copy.pitch.map((paragraph, i) => (
-              <motion.p
+              <m.p
                 key={i}
                 initial={{ opacity: 0, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -67,7 +67,7 @@ export function AgentesPage() {
                 className="max-w-[52ch] text-body-lg leading-relaxed text-bone-200/80"
               >
                 {paragraph}
-              </motion.p>
+              </m.p>
             ))}
           </div>
         </div>
@@ -76,7 +76,7 @@ export function AgentesPage() {
       {/* ——— 3 cartas de exemplo (estáticas) ——— */}
       <section className="relative px-6 pb-24 sm:px-10 lg:pb-32">
         <div className="container-editorial">
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
@@ -84,8 +84,8 @@ export function AgentesPage() {
             className="font-mono text-eyebrow uppercase tracking-[0.35em] text-gold-200/70"
           >
             {copy.examplesKicker}
-          </motion.p>
-          <motion.h2
+          </m.p>
+          <m.h2
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
@@ -93,8 +93,8 @@ export function AgentesPage() {
             className="mt-5 max-w-[22ch] font-display font-light text-h2 text-bone-50"
           >
             {copy.examplesTitle}
-          </motion.h2>
-          <motion.p
+          </m.h2>
+          <m.p
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
@@ -102,11 +102,11 @@ export function AgentesPage() {
             className="mt-6 max-w-[56ch] text-body-lg leading-relaxed text-bone-200/70"
           >
             {copy.examplesLead}
-          </motion.p>
+          </m.p>
 
           <ul className="mt-14 grid gap-5 md:grid-cols-3">
             {agentExamples.map((agent, i) => (
-              <motion.li
+              <m.li
                 key={agent.id}
                 initial={{ opacity: 0, y: 18 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -121,7 +121,7 @@ export function AgentesPage() {
                   {agent.name[locale]}
                 </h3>
                 <p className="mt-3 text-body-sm leading-relaxed text-bone-200/60">{agent.summary[locale]}</p>
-              </motion.li>
+              </m.li>
             ))}
           </ul>
         </div>
@@ -135,7 +135,7 @@ export function AgentesPage() {
           style={{ background: 'radial-gradient(ellipse, #C9A96B 0%, transparent 65%)' }}
         />
         <div className="container-editorial relative text-center">
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-100px' }}
@@ -143,11 +143,11 @@ export function AgentesPage() {
             className="font-mono text-eyebrow uppercase tracking-[0.35em] text-gold-200/70"
           >
             {copy.ctaKicker}
-          </motion.p>
+          </m.p>
           <h2 className="mx-auto mt-8 max-w-[22ch] font-display font-light text-h1 text-bone-50">
             <RevealText splitWords text={copy.ctaTitle} />
           </h2>
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
@@ -155,8 +155,8 @@ export function AgentesPage() {
             className="mx-auto mt-7 max-w-[44ch] text-body-lg text-bone-200/70"
           >
             {copy.ctaBody}
-          </motion.p>
-          <motion.div
+          </m.p>
+          <m.div
             initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
@@ -176,7 +176,7 @@ export function AgentesPage() {
             >
               ← {copy.backHome}
             </Link>
-          </motion.div>
+          </m.div>
         </div>
       </section>
     </article>

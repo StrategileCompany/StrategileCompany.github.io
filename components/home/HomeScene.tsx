@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
-import { motion, useReducedMotion } from 'framer-motion';
+import { m, useReducedMotion } from 'framer-motion';
 import { useEffect, useState } from 'react';
 import { products } from '@/lib/products';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
@@ -63,7 +63,7 @@ function StackedScene() {
             <em className="text-gold-300">{t.hero.titleB}</em>
           </h1>
           <p className="mt-7 max-w-[32rem] text-body-lg text-bone-200/75">{t.hero.subtitle}</p>
-          <motion.div
+          <m.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.9, ease: EASE }}
@@ -81,7 +81,7 @@ function StackedScene() {
             >
               {t.hero.ctaSecondary}
             </a>
-          </motion.div>
+          </m.div>
         </div>
       </section>
 
@@ -96,7 +96,7 @@ function StackedScene() {
 
         <div className="mx-auto mt-12 grid max-w-md grid-cols-3 gap-x-4 gap-y-9 justify-items-center sm:max-w-lg sm:grid-cols-4">
           {products.map((p, i) => (
-            <motion.div
+            <m.div
               key={p.slug}
               initial={{ opacity: 0, y: 22, scale: 0.85 }}
               whileInView={{ opacity: 1, y: 0, scale: 1 }}
@@ -110,7 +110,7 @@ function StackedScene() {
                   {p.category[locale]}
                 </div>
               </Link>
-            </motion.div>
+            </m.div>
           ))}
         </div>
       </section>

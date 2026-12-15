@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { m, useScroll, useTransform } from 'framer-motion';
 import { Logo } from '@/components/Logo';
 import { LangToggle } from '@/components/LangToggle';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
@@ -24,7 +24,7 @@ export function Header() {
   ];
 
   return (
-    <motion.header
+    <m.header
       style={{ backgroundColor: bg, backdropFilter: blur, borderColor: line }}
       className="fixed inset-x-0 top-0 z-50 border-b"
     >
@@ -59,6 +59,6 @@ export function Header() {
           <LangToggle />
         </div>
       </div>
-    </motion.header>
+    </m.header>
   );
 }

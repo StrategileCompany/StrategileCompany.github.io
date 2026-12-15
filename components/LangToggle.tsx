@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { cn } from '@/lib/cn';
 
@@ -36,7 +36,7 @@ export function LangToggle({ className }: Props) {
             )}
           >
             {active && (
-              <motion.span
+              <m.span
                 layoutId="lang-pill"
                 className="absolute inset-0 rounded-full bg-bone-50"
                 transition={{ type: 'spring', stiffness: 380, damping: 32 }}

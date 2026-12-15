@@ -1,6 +1,6 @@
 'use client';
 
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -16,7 +16,7 @@ export function Proof() {
   return (
     <section className="relative border-y border-bone-100/8 bg-ink-950 px-6 py-24 sm:px-10 lg:py-32">
       <div className="container-editorial">
-        <motion.p
+        <m.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -24,8 +24,8 @@ export function Proof() {
           className="font-mono text-eyebrow uppercase tracking-[0.35em] text-gold-200/70"
         >
           {t.proof.kicker}
-        </motion.p>
-        <motion.h2
+        </m.p>
+        <m.h2
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-100px' }}
@@ -33,28 +33,28 @@ export function Proof() {
           className="mt-5 max-w-[20ch] font-display font-light text-h2 text-bone-50"
         >
           {t.proof.title}
-        </motion.h2>
+        </m.h2>
 
         <div className="mt-14 grid gap-y-10 sm:grid-cols-3 sm:gap-x-10">
-          {t.proof.metrics.map((m, i) => (
-            <motion.div
-              key={m.label}
+          {t.proof.metrics.map((metric, i) => (
+            <m.div
+              key={metric.label}
               initial={{ opacity: 0, y: 18 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.7, delay: i * 0.09, ease: EASE }}
             >
               <div className="font-display text-[clamp(3rem,7vw,4.75rem)] font-light leading-none text-gold-200">
-                {m.value}
+                {metric.value}
               </div>
               <div className="mt-3 max-w-[22ch] text-body-sm leading-relaxed text-bone-200/60">
-                {m.label}
+                {metric.label}
               </div>
-            </motion.div>
+            </m.div>
           ))}
         </div>
 
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-60px' }}
@@ -74,7 +74,7 @@ export function Proof() {
               </li>
             ))}
           </ul>
-        </motion.div>
+        </m.div>
       </div>
     </section>
   );

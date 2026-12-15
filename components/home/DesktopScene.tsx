@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   AnimatePresence,
-  motion,
+  m,
   useMotionValueEvent,
   useScroll,
   useSpring,
@@ -121,18 +121,18 @@ export function DesktopScene() {
         </div>
 
         {/* ——— Hero ——— */}
-        <motion.div
+        <m.div
           style={{ y: heroY, opacity: heroOpacity }}
           className="absolute inset-0 z-10 flex flex-col items-start justify-center px-[7vw] pointer-events-none"
         >
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.15, ease: EASE }}
             className="font-mono text-eyebrow uppercase tracking-[0.35em] text-gold-200/80"
           >
             {t.hero.kicker}
-          </motion.p>
+          </m.p>
           <h1 className="mt-7 font-display font-light text-display text-bone-50 max-w-[12em]">
             <RevealText splitWords text={t.hero.titleA} delay={0.3} />
             <br />
@@ -140,15 +140,15 @@ export function DesktopScene() {
               <RevealText splitWords text={t.hero.titleB} delay={0.55} />
             </em>
           </h1>
-          <motion.p
+          <m.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.85, ease: EASE }}
             className="mt-8 max-w-[34rem] text-body-lg text-bone-200/75"
           >
             {t.hero.subtitle}
-          </motion.p>
-          <motion.div
+          </m.p>
+          <m.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.05, ease: EASE }}
@@ -167,27 +167,27 @@ export function DesktopScene() {
             >
               {t.hero.ctaSecondary}
             </MagneticButton>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.8, duration: 1 }}
             className="absolute bottom-9 left-[7vw] flex items-center gap-3 font-mono text-micro uppercase tracking-[0.3em] text-bone-200/40"
           >
-            <motion.span
+            <m.span
               animate={{ y: [0, 5, 0] }}
               transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
               aria-hidden
             >
               ↓
-            </motion.span>
+            </m.span>
             {t.hero.scrollHint}
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
         {/* ——— Cabeçalho do portfólio ——— */}
-        <motion.div
+        <m.div
           style={{ opacity: headerOpacity, y: headerY }}
           className="absolute left-0 right-[40vw] top-[10vh] z-10 text-center pointer-events-none"
         >
@@ -196,7 +196,7 @@ export function DesktopScene() {
           </p>
           <h2 className="mt-3 font-display font-light text-h1 text-bone-50">{t.homescreen.title}</h2>
           <p className="mt-3 text-body text-bone-200/65">{t.homescreen.subtitle}</p>
-        </motion.div>
+        </m.div>
 
         {/* ——— Ícones ——— */}
         {products.map((p, i) => (
@@ -216,7 +216,7 @@ export function DesktopScene() {
         {/* ——— iPhone ——— */}
         {/* pointer-events-none no contêiner: a caixa dele se estende desde x=0
             (o deslocamento é via margin) e engoliria o hover dos ícones */}
-        <motion.div
+        <m.div
           style={{ opacity: phoneOpacity, y: phoneY }}
           className="pointer-events-none absolute z-20 top-1/2"
         >
@@ -229,7 +229,7 @@ export function DesktopScene() {
             {/* aura da cor do produto ativo */}
             <AnimatePresence>
               {activeProduct && (
-                <motion.div
+                <m.div
                   key={activeProduct.slug}
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 0.5 }}
@@ -252,7 +252,7 @@ export function DesktopScene() {
             <div className="relative mt-7 h-20 text-center">
               <AnimatePresence mode="wait">
                 {activeProduct ? (
-                  <motion.div
+                  <m.div
                     key={activeProduct.slug}
                     initial={{ opacity: 0, y: 10 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -268,21 +268,21 @@ export function DesktopScene() {
                         {t.homescreen.open} →
                       </div>
                     </Link>
-                  </motion.div>
+                  </m.div>
                 ) : (
-                  <motion.div
+                  <m.div
                     key="hint"
                     style={{ opacity: hintOpacity }}
                     exit={{ opacity: 0 }}
                     className="pt-4 font-mono text-micro uppercase tracking-[0.3em] text-bone-200/35"
                   >
                     {t.homescreen.hoverHint}
-                  </motion.div>
+                  </m.div>
                 )}
               </AnimatePresence>
             </div>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </div>
   );
@@ -315,18 +315,18 @@ function SceneIcon({ product, index, progress, labelOpacity, settled, active, on
   const dimmed = active !== null && !isActive;
 
   return (
-    <motion.div
+    <m.div
       style={{ x, y, scale, rotate }}
       className="absolute left-0 top-0 z-20"
       aria-hidden={!settled}
     >
-      <motion.div
+      <m.div
         style={{ ['--amp' as string]: amp, animationDelay: `${index * 0.7}s` }}
         // items-center: o bloco tem a largura do rótulo, que pode passar dos 92px do
         // ícone — sem isso, nomes longos empurram o squircle para a esquerda da grade.
         className={`flex flex-col items-center ${settled ? 'icon-anchor' : 'icon-anchor icon-float'}`}
       >
-        <motion.button
+        <m.button
           type="button"
           tabIndex={settled ? 0 : -1}
           onMouseEnter={() => settled && onActivate(product.slug)}
@@ -345,7 +345,7 @@ function SceneIcon({ product, index, progress, labelOpacity, settled, active, on
           style={{ cursor: settled ? 'pointer' : 'default' }}
         >
           {/* aura na cor do produto */}
-          <motion.span
+          <m.span
             aria-hidden
             animate={{ opacity: isActive ? 0.85 : 0 }}
             transition={{ duration: 0.45 }}
@@ -356,17 +356,17 @@ function SceneIcon({ product, index, progress, labelOpacity, settled, active, on
             }}
           />
           <AppIcon slug={product.slug} size={92} className="relative drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]" />
-        </motion.button>
+        </m.button>
 
         {/* rótulo de tela inicial */}
-        <motion.div
+        <m.div
           style={{ opacity: labelOpacity }}
           className="pointer-events-none mt-2.5 text-center text-caption text-bone-100/80"
         >
           {product.name}
-        </motion.div>
-      </motion.div>
-    </motion.div>
+        </m.div>
+      </m.div>
+    </m.div>
   );
 }
 
@@ -378,7 +378,7 @@ function PhoneContent({ active }: { active: Product | null }) {
       <PhoneHomeScreen visible={active === null} />
       <AnimatePresence>
         {active && (
-          <motion.div
+          <m.div
             key={active.slug}
             initial={{ opacity: 0, scale: 0.82, borderRadius: 80 }}
             animate={{ opacity: 1, scale: 1, borderRadius: 0 }}
@@ -388,7 +388,7 @@ function PhoneContent({ active }: { active: Product | null }) {
             style={{ transformOrigin: '50% 42%' }}
           >
             {SCREENS[active.slug] ? SCREENS[active.slug]() : null}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>
@@ -408,7 +408,7 @@ function PhoneHomeScreen({ visible }: { visible: boolean }) {
   }, []);
 
   return (
-    <motion.div
+    <m.div
       animate={{ opacity: visible ? 1 : 0, scale: visible ? 1 : 1.06 }}
       transition={{ duration: 0.45, ease: EASE }}
       className="absolute inset-0"
@@ -465,6 +465,6 @@ function PhoneHomeScreen({ visible }: { visible: boolean }) {
           </div>
         ))}
       </div>
-    </motion.div>
+    </m.div>
   );
 }

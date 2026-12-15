@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import { m } from 'framer-motion';
 import { products } from '@/lib/products';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { AppIcon } from '@/components/icons/AppIcon';
@@ -23,7 +23,7 @@ export function PortfolioIndex() {
 
       <div className="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-12 justify-items-center sm:grid-cols-3 lg:grid-cols-5">
         {products.map((p, i) => (
-          <motion.div
+          <m.div
             key={p.slug}
             initial={{ opacity: 0, y: 24, scale: 0.85 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -53,7 +53,7 @@ export function PortfolioIndex() {
                 {t.product.status[p.status]}
               </div>
             </Link>
-          </motion.div>
+          </m.div>
         ))}
       </div>
     </section>

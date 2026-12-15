@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import localFont from 'next/font/local';
 import { LanguageProvider } from '@/lib/i18n/LanguageProvider';
 import { SmoothScroll } from '@/components/SmoothScroll';
+import { MotionProvider } from '@/components/MotionProvider';
 import { Header } from '@/components/Header';
 import { Footer } from '@/components/Footer';
 import { StructuredData } from '@/components/StructuredData';
@@ -95,19 +96,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="pt-BR" className={`${fraunces.variable} ${inter.variable}`}>
       <body className="min-h-screen bg-ink-950 text-bone-100 grain">
         <LanguageProvider>
-          <SmoothScroll>
-            <a
-              href="#main"
-              className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-bone-50 focus:text-ink-950 focus:px-4 focus:py-2 focus:rounded"
-            >
-              Pular para o conteúdo
-            </a>
-            <Header />
-            <main id="main" className="relative z-10">
-              {children}
-            </main>
-            <Footer />
-          </SmoothScroll>
+          <MotionProvider>
+            <SmoothScroll>
+              <a
+                href="#main"
+                className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-bone-50 focus:text-ink-950 focus:px-4 focus:py-2 focus:rounded"
+              >
+                Pular para o conteúdo
+              </a>
+              <Header />
+              <main id="main" className="relative z-10">
+                {children}
+              </main>
+              <Footer />
+            </SmoothScroll>
+          </MotionProvider>
         </LanguageProvider>
         <StructuredData />
         <Analytics />
