@@ -28,7 +28,7 @@
 |---|---|---|---|
 | 1 | Strategile | Inteligência de varejo multi-loja | produção |
 | 2 | TaMarkado | Agendamento e gestão de clientes | desenvolvimento |
-| 3 | Xpid | Vendas offline-first para autônomos | desenvolvimento |
+| 3 | Xpid | Vendas offline-first para autônomos | produção |
 | 4 | Roteiro Temporada | Gestão de locação de temporada | produção |
 | 5 | Layer 1 | Gestão sob medida sobre o ERP existente | produção |
 | 6 | AppIgreja | Gestão eclesiástica multi-igreja | produção |

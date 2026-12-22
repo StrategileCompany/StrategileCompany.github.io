@@ -134,7 +134,7 @@ export const products: Product[] = [
     name: 'Xpid',
     category: { pt: 'Vendas offline-first para autônomos', en: 'Offline-first sales for independents' },
     platform: 'mobile',
-    status: 'development',
+    status: 'production',
     accent: '#2563EB',
     iconGradient: ['#3B82F6', '#1D4ED8'],
     copy: {
