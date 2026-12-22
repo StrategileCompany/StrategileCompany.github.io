@@ -10,7 +10,7 @@
 
 **"Software sob medida para o problema que é só seu."**
 
-O protagonista é o serviço — consultoria, desenvolvimento e IA aplicada. O portfólio de 10
+O protagonista é o serviço — consultoria, desenvolvimento e IA aplicada. O portfólio de 12
 produtos é a **prova** de que o estúdio entrega, não a prateleira de onde se compra.
 
 > O posicionamento anterior, *"software de abrir todo dia"*, foi descartado em 2026-07-18: prendia

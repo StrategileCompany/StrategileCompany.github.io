@@ -1,8 +1,8 @@
 # BACKLOG — StrategileCompany
 
-Ultima Revisao: 2026-09-16
+Ultima Revisao: 2026-12-22
 Sprint Ativo: —
-Proximo ID: T-020
+Proximo ID: T-021
 
 ---
 
@@ -48,6 +48,15 @@ Proximo ID: T-020
 ---
 
 ## Historico
+
+### T-020 — Primeira tela com texto coberto, topo cortado no celular e home EN levando ao PT
+- **Status:** concluido
+- **Concluido:** 2026-12-22 — PR "Corrige a primeira tela, o topo no celular e os links da home em inglês"
+- **Tamanho:** M
+- **Criado:** 2026-12-22
+- **Descricao:** correções da análise do site: título e ícones do hero sem sobreposição, topo do
+  celular, ícones da home como links (idioma certo e clique contado), seção Prova, favicon,
+  bordas, contraste, título EN e WhatsApp como botão principal do contato.
 
 ### T-019 — O site não fala a mesma língua comercial da vitrine
 - **Status:** concluido

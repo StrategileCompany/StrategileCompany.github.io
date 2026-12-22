@@ -16,7 +16,7 @@ export function Footer() {
               Strategile <span className="font-normal text-bone-200/70">Company</span>
               <span className="text-gold-300">.</span>
             </div>
-            <p className="mt-3 max-w-[32ch] text-caption text-bone-200/50">{t.footer.tagline}</p>
+            <p className="mt-3 max-w-[32ch] text-caption text-bone-200/60">{t.footer.tagline}</p>
             <div className="mt-4 flex flex-col gap-1.5">
               <a
                 href={`mailto:${t.cta.email}`}
@@ -42,7 +42,7 @@ export function Footer() {
               <Link
                 key={p.slug}
                 href={localeHref(`/portfolio/${p.slug}/`)}
-                className="text-caption text-bone-200/55 transition-colors duration-200 hover:text-bone-50"
+                className="text-caption text-bone-200/65 transition-colors duration-200 hover:text-bone-50"
               >
                 {p.name}
               </Link>
@@ -51,7 +51,7 @@ export function Footer() {
         </div>
 
         <div className="mt-14 flex items-center justify-between border-t border-bone-100/8 pt-6">
-          <span className="font-mono text-micro uppercase tracking-[0.2em] text-bone-200/35">
+          <span className="font-mono text-micro uppercase tracking-[0.2em] text-bone-200/60">
             © {new Date().getFullYear()} Strategile Company
           </span>
           <a
@@ -60,7 +60,7 @@ export function Footer() {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="font-mono text-micro uppercase tracking-[0.2em] text-bone-200/45 transition-colors hover:text-gold-200"
+            className="font-mono text-micro uppercase tracking-[0.2em] text-bone-200/60 transition-colors hover:text-gold-200"
           >
             {t.footer.backToTop} ↑
           </a>

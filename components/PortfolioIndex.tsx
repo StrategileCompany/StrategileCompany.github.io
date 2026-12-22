@@ -33,13 +33,13 @@ export function PortfolioIndex() {
               <AppIcon
                 slug={p.slug}
                 size={88}
-                className="drop-shadow-[0_14px_26px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-spring group-hover:scale-110"
+                className="mx-auto drop-shadow-[0_14px_26px_rgba(0,0,0,0.45)] transition-transform duration-300 ease-spring group-hover:scale-110"
               />
               <div className="mt-3 text-caption text-bone-100/85">{p.name}</div>
-              <div className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-bone-200/40">
+              <div className="mt-1 font-mono text-[9.5px] uppercase tracking-[0.14em] text-bone-200/60">
                 {p.category[locale]}
               </div>
-              <div className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-bone-200/45">
+              <div className="mt-1.5 inline-flex items-center gap-1.5 font-mono text-[9px] uppercase tracking-[0.14em] text-bone-200/60">
                 <span
                   aria-hidden
                   className={`h-1 w-1 rounded-full ${

@@ -9,7 +9,7 @@ export function Capabilities() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative bg-ink-950 px-6 pb-32 sm:px-10 lg:pb-44">
+    <section className="relative bg-ink-950 px-6 pb-32 pt-24 sm:px-10 lg:pb-44 lg:pt-32">
       <div className="container-editorial">
         <m.p
           initial={{ opacity: 0, y: 12 }}

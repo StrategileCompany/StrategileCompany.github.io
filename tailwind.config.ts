@@ -59,6 +59,12 @@ const config: Config = {
         'display': ['clamp(3.5rem, 9vw, 8rem)', { lineHeight: '0.95', letterSpacing: '-0.045em' }],
         'hero': ['clamp(4rem, 12vw, 11rem)', { lineHeight: '0.92', letterSpacing: '-0.05em' }],
       },
+      // Passos que a escala padrão não tem: sem eles `border-bone-100/8` e `/12`
+      // não geravam CSS e a borda caía na cor padrão, quase branca.
+      opacity: {
+        '8': '0.08',
+        '12': '0.12',
+      },
       spacing: {
         '4.5': '1.125rem',
         '13': '3.25rem',

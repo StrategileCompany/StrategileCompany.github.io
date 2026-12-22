@@ -10,6 +10,8 @@ type Props = {
   strength?: number;
   onClick?: () => void;
   href?: string;
+  /** Abre em nova aba (WhatsApp, sites externos) */
+  external?: boolean;
   ariaLabel?: string;
 };
 
@@ -17,7 +19,7 @@ type Props = {
  * Botão magnético: o contêiner persegue o cursor com mola e o conteúdo
  * interno acompanha com parallax mais raso — gramática de interação da casa.
  */
-export function MagneticButton({ children, className, strength = 0.32, onClick, href, ariaLabel }: Props) {
+export function MagneticButton({ children, className, strength = 0.32, onClick, href, external, ariaLabel }: Props) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
 
@@ -48,7 +50,13 @@ export function MagneticButton({ children, className, strength = 0.32, onClick, 
   return (
     <m.div ref={ref} onMouseMove={onMove} onMouseLeave={onLeave} style={{ x: sx, y: sy }} className="inline-block">
       {href ? (
-        <a href={href} className={className} aria-label={ariaLabel} onClick={onClick}>
+        <a
+          href={href}
+          className={className}
+          aria-label={ariaLabel}
+          onClick={onClick}
+          {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+        >
           {inner}
         </a>
       ) : (

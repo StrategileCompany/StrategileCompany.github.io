@@ -61,7 +61,7 @@ export function Proof() {
           transition={{ duration: 0.7, delay: 0.2, ease: EASE }}
           className="mt-16 border-t border-bone-100/8 pt-8"
         >
-          <p className="font-mono text-eyebrow uppercase tracking-[0.28em] text-bone-200/45">
+          <p className="font-mono text-eyebrow uppercase tracking-[0.28em] text-bone-200/60">
             {t.proof.sectorsLabel}
           </p>
           <ul className="mt-5 flex flex-wrap gap-x-3 gap-y-2.5">

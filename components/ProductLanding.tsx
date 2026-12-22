@@ -35,7 +35,7 @@ export function ProductLanding({ product }: { product: Product }) {
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.7, ease: EASE }}
-              className="font-mono text-eyebrow uppercase tracking-[0.3em] text-bone-200/50"
+              className="font-mono text-eyebrow uppercase tracking-[0.3em] text-bone-200/60"
             >
               {t.product.kicker} · {product.category[locale]}
             </m.div>
@@ -188,7 +188,7 @@ export function ProductLanding({ product }: { product: Product }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-80px' }}
               transition={{ duration: 0.6, ease: EASE }}
-              className="font-mono text-eyebrow uppercase tracking-[0.3em] text-bone-200/50"
+              className="font-mono text-eyebrow uppercase tracking-[0.3em] text-bone-200/60"
             >
               {t.product.capabilities}
             </m.p>
@@ -216,7 +216,7 @@ export function ProductLanding({ product }: { product: Product }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.6, ease: EASE }}
-                className="font-mono text-eyebrow uppercase tracking-[0.3em] text-bone-200/50"
+                className="font-mono text-eyebrow uppercase tracking-[0.3em] text-bone-200/60"
               >
                 {t.product.engineering}
               </m.p>
@@ -238,7 +238,7 @@ export function ProductLanding({ product }: { product: Product }) {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ duration: 0.6, ease: EASE }}
-                className="font-mono text-eyebrow uppercase tracking-[0.3em] text-bone-200/50"
+                className="font-mono text-eyebrow uppercase tracking-[0.3em] text-bone-200/60"
               >
                 {t.product.stack}
               </m.p>
@@ -273,7 +273,7 @@ export function ProductLanding({ product }: { product: Product }) {
             <span aria-hidden className="text-bone-200/40 transition-transform duration-300 group-hover:-translate-x-1">←</span>
             <AppIcon slug={prev.slug} size={44} />
             <span>
-              <span className="block font-mono text-micro uppercase tracking-[0.2em] text-bone-200/40">{t.product.prev}</span>
+              <span className="block font-mono text-micro uppercase tracking-[0.2em] text-bone-200/60">{t.product.prev}</span>
               <span className="mt-1 block text-body font-medium text-bone-100 transition-colors group-hover:text-gold-200">{prev.name}</span>
             </span>
           </Link>
@@ -282,7 +282,7 @@ export function ProductLanding({ product }: { product: Product }) {
             className="group flex items-center justify-end gap-5 py-9 text-right sm:pl-10"
           >
             <span>
-              <span className="block font-mono text-micro uppercase tracking-[0.2em] text-bone-200/40">{t.product.next}</span>
+              <span className="block font-mono text-micro uppercase tracking-[0.2em] text-bone-200/60">{t.product.next}</span>
               <span className="mt-1 block text-body font-medium text-bone-100 transition-colors group-hover:text-gold-200">{next.name}</span>
             </span>
             <AppIcon slug={next.slug} size={44} />
@@ -294,7 +294,7 @@ export function ProductLanding({ product }: { product: Product }) {
       <div className="border-t border-bone-100/8 px-6 py-10 text-center sm:px-10">
         <Link
           href={localeHref('/#portfolio')}
-          className="font-mono text-caption uppercase tracking-[0.2em] text-bone-200/50 transition-colors hover:text-gold-200"
+          className="font-mono text-caption uppercase tracking-[0.2em] text-bone-200/60 transition-colors hover:text-gold-200"
         >
           ◂ {t.product.backHome}
         </Link>

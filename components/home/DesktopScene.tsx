@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import {
   AnimatePresence,
   m,
@@ -28,25 +27,29 @@ const EASE = [0.16, 1, 0.3, 1] as const;
  * não acaso) e o slot de cada um na grade da "tela inicial".
  * A ordem segue lib/products.ts.
  */
-// Posições escolhidas para emoldurar o texto do hero sem nunca cobri-lo
-// (o bloco de texto ocupa ~7–45vw × 20–80vh).
+// O título ocupa até ~64vw (ver HERO_TITLE_SIZE) e o texto de apoio, 40vw. Os
+// ícones ficam na faixa da direita e no vão abaixo do título, sem cobrir nenhum
+// texto ou botão, de 1024×600 a 1920×1080, em PT e EN.
 const SCATTER = [
-  { x: 10, y: 11, s: 0.82, r: -9 },
-  { x: 76, y: 16, s: 1.04, r: 7 },
-  { x: 90, y: 42, s: 0.72, r: -5 },
-  { x: 71, y: 76, s: 1.08, r: 11 },
-  { x: 38, y: 88, s: 0.88, r: -7 },
-  { x: 58, y: 62, s: 0.68, r: 6 },
-  { x: 50, y: 11, s: 0.78, r: -11 },
-  { x: 91, y: 84, s: 0.94, r: 9 },
-  { x: 63, y: 31, s: 0.86, r: 5 },
-  { x: 83, y: 61, s: 0.74, r: -8 },
-  { x: 27, y: 6, s: 0.7, r: 8 },
-  { x: 49, y: 47, s: 0.64, r: -6 },
+  { x: 72, y: 20, s: 0.86, r: -9 },
+  { x: 82, y: 17, s: 0.96, r: 7 },
+  { x: 93, y: 26, s: 0.72, r: -5 },
+  { x: 72, y: 78, s: 1.0, r: 11 },
+  { x: 59, y: 71, s: 0.7, r: -7 },
+  { x: 93, y: 72, s: 0.68, r: 6 },
+  { x: 82, y: 39, s: 0.76, r: -11 },
+  { x: 90, y: 90, s: 0.82, r: 9 },
+  { x: 72, y: 52, s: 0.74, r: 5 },
+  { x: 93, y: 50, s: 0.74, r: -8 },
+  { x: 82, y: 63, s: 0.84, r: 8 },
+  { x: 55, y: 89, s: 0.64, r: -6 },
 ];
 
+/** Limitado também pela altura: em notebook baixo o hero precisa caber inteiro. */
+const HERO_TITLE_SIZE = 'min(5.8vw, 12.5vh, 8rem)';
+
 const GRID_COLS = [14, 26, 38, 50]; // vw
-const GRID_ROWS = [36, 58, 80]; // vh
+const GRID_ROWS = [41, 62, 83]; // vh
 /**
  * SCATTER e GRID_COLS × GRID_ROWS precisam comportar products.length: uma
  * posição faltando vira `undefined` e derruba a cena. A grade é 4×3 (doze
@@ -68,7 +71,6 @@ function travelWindow(i: number): [number, number] {
 
 export function DesktopScene() {
   const { t, locale, localeHref } = useLanguage();
-  const router = useRouter();
   const sceneRef = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState<string | null>(null);
 
@@ -133,7 +135,9 @@ export function DesktopScene() {
           >
             {t.hero.kicker}
           </m.p>
-          <h1 className="mt-7 font-display font-light text-display text-bone-50 max-w-[12em]">
+          <h1 className="mt-7 whitespace-nowrap font-display font-light text-display text-bone-50"
+            style={{ fontSize: HERO_TITLE_SIZE }}
+          >
             <RevealText splitWords text={t.hero.titleA} delay={0.3} />
             <br />
             <em className="text-gold-300">
@@ -144,7 +148,7 @@ export function DesktopScene() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.85, ease: EASE }}
-            className="mt-8 max-w-[34rem] text-body-lg text-bone-200/75"
+            className="mt-[min(2rem,3.5vh)] max-w-[min(34rem,40vw)] text-body-lg text-bone-200/75"
           >
             {t.hero.subtitle}
           </m.p>
@@ -153,7 +157,7 @@ export function DesktopScene() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.05, ease: EASE }}
             style={{ pointerEvents: heroPointer }}
-            className="mt-10 flex items-center gap-5"
+            className="mt-[min(2.5rem,4.5vh)] flex items-center gap-5"
           >
             <MagneticButton
               onClick={scrollToGrid}
@@ -173,7 +177,7 @@ export function DesktopScene() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.8, duration: 1 }}
-            className="absolute bottom-9 left-[7vw] flex items-center gap-3 font-mono text-micro uppercase tracking-[0.3em] text-bone-200/40"
+            className="absolute bottom-9 left-[7vw] flex items-center gap-3 font-mono text-micro uppercase tracking-[0.3em] text-bone-200/60"
           >
             <m.span
               animate={{ y: [0, 5, 0] }}
@@ -189,13 +193,15 @@ export function DesktopScene() {
         {/* ——— Cabeçalho do portfólio ——— */}
         <m.div
           style={{ opacity: headerOpacity, y: headerY }}
-          className="absolute left-0 right-[40vw] top-[10vh] z-10 text-center pointer-events-none"
+          className="absolute left-0 right-[40vw] top-[max(4.25rem,10vh)] z-10 px-4 text-center pointer-events-none"
         >
-          <p className="font-mono text-eyebrow uppercase tracking-[0.35em] text-gold-200/70">
+          <p className="font-mono text-eyebrow uppercase tracking-[0.35em] text-gold-200/70 [@media(max-height:680px)]:hidden">
             {t.homescreen.kicker}
           </p>
-          <h2 className="mt-3 font-display font-light text-h1 text-bone-50">{t.homescreen.title}</h2>
-          <p className="mt-3 text-body text-bone-200/65">{t.homescreen.subtitle}</p>
+          <h2 className="mt-3 font-display font-light text-h1 text-bone-50 [@media(max-height:680px)]:mt-0" style={{ fontSize: 'min(6vw, 9vh, 4.5rem)' }}>
+            {t.homescreen.title}
+          </h2>
+          <p className="mt-3 text-balance text-body-sm text-bone-200/65 xl:text-body [@media(max-height:680px)]:mt-1.5">{t.homescreen.subtitle}</p>
         </m.div>
 
         {/* ——— Ícones ——— */}
@@ -209,7 +215,7 @@ export function DesktopScene() {
             settled={settled}
             active={active}
             onActivate={setActive}
-            onOpen={() => router.push(`/portfolio/${p.slug}/`)}
+            href={localeHref(`/portfolio/${p.slug}/`)}
           />
         ))}
 
@@ -224,7 +230,7 @@ export function DesktopScene() {
               vertical vive neste div para não ser sobrescrita */}
           <div
             className="relative pointer-events-auto"
-            style={{ marginLeft: '64vw', width: 'min(21vw, 19.5rem)', transform: 'translateY(-52%)' }}
+            style={{ marginLeft: '64vw', width: 'min(21vw, 19.5rem, 32vh)', transform: 'translateY(-48%)' }}
           >
             {/* aura da cor do produto ativo */}
             <AnimatePresence>
@@ -261,7 +267,7 @@ export function DesktopScene() {
                   >
                     <Link href={localeHref(`/portfolio/${activeProduct.slug}/`)} className="group inline-block">
                       <div className="font-display text-h3 text-bone-50">{activeProduct.name}</div>
-                      <div className="mt-1 font-mono text-micro uppercase tracking-[0.25em] text-bone-200/50">
+                      <div className="mt-1 font-mono text-micro uppercase tracking-[0.25em] text-bone-200/60">
                         {activeProduct.category[locale]}
                       </div>
                       <div className="mt-2 text-caption text-gold-300 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
@@ -274,7 +280,7 @@ export function DesktopScene() {
                     key="hint"
                     style={{ opacity: hintOpacity }}
                     exit={{ opacity: 0 }}
-                    className="pt-4 font-mono text-micro uppercase tracking-[0.3em] text-bone-200/35"
+                    className="pt-4 font-mono text-micro uppercase tracking-[0.3em] text-bone-200/60"
                   >
                     {t.homescreen.hoverHint}
                   </m.div>
@@ -296,10 +302,10 @@ type SceneIconProps = {
   settled: boolean;
   active: string | null;
   onActivate: (slug: string | null) => void;
-  onOpen: () => void;
+  href: string;
 };
 
-function SceneIcon({ product, index, progress, labelOpacity, settled, active, onActivate, onOpen }: SceneIconProps) {
+function SceneIcon({ product, index, progress, labelOpacity, settled, active, onActivate, href }: SceneIconProps) {
   const [a, b] = travelWindow(index);
   const sc = SCATTER[index];
   const gd = GRID[index];
@@ -326,23 +332,16 @@ function SceneIcon({ product, index, progress, labelOpacity, settled, active, on
         // ícone — sem isso, nomes longos empurram o squircle para a esquerda da grade.
         className={`flex flex-col items-center ${settled ? 'icon-anchor' : 'icon-anchor icon-float'}`}
       >
-        <m.button
-          type="button"
-          tabIndex={settled ? 0 : -1}
+        <m.div
           onMouseEnter={() => settled && onActivate(product.slug)}
           onMouseLeave={() => settled && onActivate(null)}
-          onFocus={() => settled && onActivate(product.slug)}
-          onBlur={() => settled && onActivate(null)}
-          onClick={() => settled && onOpen()}
-          aria-label={product.name}
           animate={{
             scale: isActive ? 1.14 : 1,
             opacity: dimmed ? 0.55 : 1,
             filter: dimmed ? 'saturate(0.75)' : 'saturate(1)',
           }}
           transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-          className="relative block outline-none focus-visible:ring-2 focus-visible:ring-gold-300/70 rounded-[28%]"
-          style={{ cursor: settled ? 'pointer' : 'default' }}
+          className="relative"
         >
           {/* aura na cor do produto */}
           <m.span
@@ -355,8 +354,19 @@ function SceneIcon({ product, index, progress, labelOpacity, settled, active, on
               filter: 'blur(14px)',
             }}
           />
-          <AppIcon slug={product.slug} size={92} className="relative drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]" />
-        </m.button>
+          {/* Link de verdade, e não botão com router.push: leva ao idioma certo,
+              abre em nova aba e é o que o ClickTracking conta (abrir_produto). */}
+          <Link
+            href={href}
+            aria-label={product.name}
+            tabIndex={settled ? 0 : -1}
+            onFocus={() => settled && onActivate(product.slug)}
+            onBlur={() => settled && onActivate(null)}
+            className={`relative block rounded-[28%] outline-none focus-visible:ring-2 focus-visible:ring-gold-300/70 ${settled ? '' : 'pointer-events-none'}`}
+          >
+            <AppIcon slug={product.slug} size={92} className="drop-shadow-[0_14px_28px_rgba(0,0,0,0.45)]" />
+          </Link>
+        </m.div>
 
         {/* rótulo de tela inicial */}
         <m.div

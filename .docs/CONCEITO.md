@@ -3,7 +3,7 @@
 ## O que é
 
 Site institucional e portfólio da **Strategile Company** — o cartão de visitas do estúdio.
-Apresenta os 10 produtos da casa como **ícones de app numa tela inicial de smartphone**, com um
+Apresenta os 12 produtos da casa como **ícones de app numa tela inicial de smartphone**, com um
 iPhone ao lado que "abre" cada app no hover mostrando uma tela real reconstruída em HTML/CSS.
 
 ## Para quem
@@ -22,13 +22,13 @@ consultoria, desenvolvimento e IA aplicada. O portfólio é a prova de que o est
 
 ## Conceito criativo
 
-1. **Hero**: tipografia editorial (Fraunces) com os 10 ícones flutuando em volta, coreografados
+1. **Hero**: tipografia editorial (Fraunces) com os 12 ícones flutuando em volta, coreografados
    (posições determinísticas, não aleatórias).
 2. **Set-piece**: ao rolar, os ícones viajam das posições espalhadas para uma grade 5×2 de tela
    inicial (scroll-driven, sticky). Caos → ordem: a própria tese do estúdio.
 3. **Interação**: hover num ícone → o iPhone ao lado "abre" o app com animação de zoom iOS e
    mostra a tela principal real do produto. Clique → landing do projeto.
-4. **Autorreferência**: o iPhone em repouso mostra a própria tela inicial com os 10 apps em
+4. **Autorreferência**: o iPhone em repouso mostra a própria tela inicial com os 12 apps em
    miniatura + relógio ao vivo.
 5. **Prova e processo**: depois do portfólio, uma faixa de números agregados (sem preços e sem
    avaliações) e as quatro etapas de como o trabalho acontece.
