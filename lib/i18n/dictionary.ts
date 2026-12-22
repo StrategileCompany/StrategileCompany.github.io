@@ -204,10 +204,10 @@ const pt: Dict = {
     title: 'Não é portfólio de conceito.',
     metrics: [
       { value: String(products.length), label: 'sistemas construídos pela casa' },
-      { value: '7', label: 'setores para os quais construímos' },
+      { value: '7', label: 'setores com operação real' },
       { value: '4', label: 'linguagens em produção' },
     ],
-    sectorsLabel: 'Setores dos nossos sistemas',
+    sectorsLabel: 'Onde os nossos sistemas rodam hoje',
     sectors: [
       'Varejo multi-loja',
       'Materiais de construção',
@@ -400,10 +400,10 @@ const en: Dict = {
     title: 'Not a portfolio of concepts.',
     metrics: [
       { value: String(products.length), label: 'systems built in-house' },
-      { value: '7', label: 'sectors we have built for' },
+      { value: '7', label: 'sectors with live operations' },
       { value: '4', label: 'languages in production' },
     ],
-    sectorsLabel: 'Sectors our systems serve',
+    sectorsLabel: 'Where our systems run today',
     sectors: [
       'Multi-store retail',
       'Building supplies',
