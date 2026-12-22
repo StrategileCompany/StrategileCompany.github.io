@@ -12,7 +12,8 @@ import { absoluteUrl, alternatesFor, localePath } from '@/lib/site';
 const en = dictionaries.en;
 
 export const metadata: Metadata = {
-  title: 'Strategile Company — Custom software',
+  // absolute: o template do layout repetiria "· Strategile Company" no fim
+  title: { absolute: 'Strategile Company — Custom software' },
   description: en.meta.description,
   alternates: alternatesFor('en', '/'),
   openGraph: {

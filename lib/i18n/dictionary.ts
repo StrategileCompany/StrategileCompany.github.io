@@ -1,3 +1,5 @@
+import { products } from '../products';
+
 export type Locale = 'pt' | 'en';
 export const LOCALES: Locale[] = ['pt', 'en'];
 export const DEFAULT_LOCALE: Locale = 'pt';
@@ -68,6 +70,7 @@ export type Dict = {
     body: string;
     action: string;
     email: string;
+    emailLabel: string;
     whatsapp: string;
     whatsappLabel: string;
     whatsappText: string;
@@ -200,11 +203,11 @@ const pt: Dict = {
     kicker: 'Prova',
     title: 'Não é portfólio de conceito.',
     metrics: [
-      { value: '10', label: 'sistemas construídos pela casa' },
-      { value: '7', label: 'setores com operação real' },
+      { value: String(products.length), label: 'sistemas construídos pela casa' },
+      { value: '7', label: 'setores para os quais construímos' },
       { value: '4', label: 'linguagens em produção' },
     ],
-    sectorsLabel: 'Onde os nossos sistemas rodam hoje',
+    sectorsLabel: 'Setores dos nossos sistemas',
     sectors: [
       'Varejo multi-loja',
       'Materiais de construção',
@@ -248,8 +251,9 @@ const pt: Dict = {
     title: 'Tem uma operação que nenhum sistema pronto resolve?',
     body:
       'Talvez seja a hora de uma solução personalizada. Descreva o problema com o máximo de detalhe — quanto mais específico, mais rápido sabemos como ajudar.',
-    action: 'Falar com um especialista',
+    action: 'Falar no WhatsApp',
     email: 'strategilesoftware@gmail.com',
+    emailLabel: 'Enviar e-mail',
     whatsapp: '5522997552969',
     whatsappLabel: 'WhatsApp',
     whatsappText: 'Olá! Vim pelo site e quero falar sobre um projeto.',
@@ -395,11 +399,11 @@ const en: Dict = {
     kicker: 'Proof',
     title: 'Not a portfolio of concepts.',
     metrics: [
-      { value: '10', label: 'systems built in-house' },
-      { value: '7', label: 'sectors with live operations' },
+      { value: String(products.length), label: 'systems built in-house' },
+      { value: '7', label: 'sectors we have built for' },
       { value: '4', label: 'languages in production' },
     ],
-    sectorsLabel: 'Where our systems run today',
+    sectorsLabel: 'Sectors our systems serve',
     sectors: [
       'Multi-store retail',
       'Building supplies',
@@ -443,8 +447,9 @@ const en: Dict = {
     title: 'Got an operation no off-the-shelf system can solve?',
     body:
       "Maybe it's time for something built for you. Describe the problem in as much detail as possible — the more specific, the faster we'll know how to help.",
-    action: 'Talk to a specialist',
+    action: 'Chat on WhatsApp',
     email: 'strategilesoftware@gmail.com',
+    emailLabel: 'Send an email',
     whatsapp: '5522997552969',
     whatsappLabel: 'WhatsApp',
     whatsappText: 'Hi! I came from the site and would like to talk about a project.',

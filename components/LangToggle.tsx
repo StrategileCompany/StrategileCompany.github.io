@@ -31,7 +31,7 @@ export function LangToggle({ className }: Props) {
             hrefLang={code === 'pt' ? 'pt-BR' : 'en'}
             aria-current={active ? 'true' : undefined}
             className={cn(
-              'relative px-3 py-1.5 rounded-full transition-colors duration-200 ease-apple',
+              'relative px-2 py-2 sm:px-3 sm:py-1.5 rounded-full transition-colors duration-200 ease-apple',
               active ? 'text-ink-950' : 'text-bone-200/70 hover:text-bone-50',
             )}
           >

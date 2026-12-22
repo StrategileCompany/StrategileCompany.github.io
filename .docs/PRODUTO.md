@@ -17,8 +17,8 @@
 1. **Descoberta**: scroll no hero → ícones se montam na grade 4×3 → hover abre o app no iPhone →
    clique abre a landing → botão "Conhecer" leva ao site do app (quando ele tem um).
 2. **Mobile**: hero limpo → grade 3 colunas estilo tela inicial → tap abre a landing (sem hover).
-3. **Contato**: dois caminhos lado a lado — `mailto:strategilesoftware@gmail.com` e WhatsApp
-   (`wa.me/5522997552969`, com mensagem pré-preenchida no idioma da página).
+3. **Contato**: WhatsApp é o botão principal (`wa.me/5522997552969`, com mensagem pré-preenchida
+   no idioma da página) e o e-mail (`mailto:strategilesoftware@gmail.com`) é o segundo.
 4. **Idioma**: o toggle PT/EN navega entre `/` e `/en` — a rota é a autoridade sobre o idioma.
    Fora de `/en`, a preferência salva em localStorage e o idioma do navegador decidem.
 

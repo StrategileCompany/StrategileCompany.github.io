@@ -12,7 +12,7 @@ import { ShaderBackdrop } from '@/components/ShaderBackdrop';
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 /**
- * A cena coreografada do computador (iPhone em CSS, 10 telas-mock, ícones
+ * A cena coreografada do computador (iPhone em CSS, telas-mock, ícones
  * voando com scroll) mora em ./DesktopScene e só é baixada quando a tela tem
  * 1024 px ou mais. Antes ela vinha no mesmo pacote da home: o celular baixava
  * e processava todo esse código sem nunca usar.
@@ -104,9 +104,9 @@ function StackedScene() {
               transition={{ duration: 0.55, delay: (i % 4) * 0.06, ease: EASE }}
             >
               <Link href={localeHref(`/portfolio/${p.slug}/`)} className="block text-center" aria-label={p.name}>
-                <AppIcon slug={p.slug} size={76} className="drop-shadow-[0_12px_22px_rgba(0,0,0,0.45)]" />
+                <AppIcon slug={p.slug} size={76} className="mx-auto drop-shadow-[0_12px_22px_rgba(0,0,0,0.45)]" />
                 <div className="mt-2 text-caption text-bone-100/80">{p.name}</div>
-                <div className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-bone-200/40">
+                <div className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.14em] text-bone-200/60">
                   {p.category[locale]}
                 </div>
               </Link>

@@ -71,6 +71,12 @@ scripts/fix-lang.mjs               # pós-build: <html lang="en"> nas páginas d
 
 ## Gotchas
 
+- **Título do hero (computador) é limitado por largura e altura** (`HERO_TITLE_SIZE` em
+  `DesktopScene.tsx`), e `SCATTER` conta com isso para não cobrir texto. Texto do hero maior ou
+  posição nova: conferir de 1024×768 a 1920×950, em PT e EN.
+- **Opacidade em cor (`bone-100/8`) só existe se o passo estiver na escala.** Fora dela o Tailwind
+  não gera a classe, sem avisar, e a borda sai quase branca. `8` e `12` estão em `tailwind.config.ts`.
+
 - **A cena assume `products.length`.** `SCATTER` (posições do hero) precisa ter uma entrada por
   produto, e `GRID_COLS × GRID_ROWS` precisa comportar todos. Hoje: 12 produtos, grade 4×3. Uma
   posição faltando vira `undefined` e derruba a cena inteira. Ao passar de doze, acrescente uma

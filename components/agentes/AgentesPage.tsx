@@ -169,7 +169,7 @@ export function AgentesPage() {
             >
               {copy.ctaAction} <span aria-hidden>↗</span>
             </MagneticButton>
-            <div className="mt-6 font-mono text-caption text-bone-200/45">{copy.ctaHint}</div>
+            <div className="mt-6 font-mono text-caption text-bone-200/60">{copy.ctaHint}</div>
             <Link
               href={localeHref('/')}
               className="mt-12 inline-block text-caption text-bone-200/55 transition-colors hover:text-bone-50"

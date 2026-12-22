@@ -28,8 +28,8 @@ export function Header() {
       style={{ backgroundColor: bg, backdropFilter: blur, borderColor: line }}
       className="fixed inset-x-0 top-0 z-50 border-b"
     >
-      <div className="flex items-center justify-between px-6 py-4 sm:px-10">
-        <Logo className="text-[1.15rem]" />
+      <div className="flex items-center justify-between gap-2 px-4 py-4 sm:px-10">
+        <Logo className="text-base sm:text-[1.15rem]" />
         <nav aria-label="principal" className="hidden items-center gap-8 sm:flex">
           {links.map((l) => (
             <a
@@ -41,7 +41,7 @@ export function Header() {
             </a>
           ))}
         </nav>
-        <div className="flex items-center gap-2.5 sm:gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {/* No celular o menu some (hidden sm:flex) e o topo ficava sem nenhum
               caminho para contato até o fim da página. Esta pílula fica fixa no
               topo em toda tela; o ClickTracking conta como contato_whatsapp com
@@ -51,9 +51,12 @@ export function Header() {
               href={`https://wa.me/${t.cta.whatsapp}?text=${encodeURIComponent(t.cta.whatsappText)}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-bone-50 px-3.5 py-1.5 text-eyebrow font-medium text-ink-950 transition-colors duration-200 hover:bg-gold-100"
+              className="inline-flex items-center gap-1.5 rounded-full bg-bone-50 px-3 py-2 sm:px-3.5 sm:py-1.5 text-eyebrow font-medium text-ink-950 transition-colors duration-200 hover:bg-gold-100"
             >
-              {t.cta.whatsappLabel} <span aria-hidden>↗</span>
+              {t.cta.whatsappLabel}{' '}
+              <span aria-hidden className="hidden sm:inline">
+                ↗
+              </span>
             </a>
           )}
           <LangToggle />
