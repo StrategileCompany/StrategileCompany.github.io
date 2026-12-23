@@ -225,29 +225,6 @@
     transform: translateX(310px);
   }
 }
-.fx-hop {
-  animation: fxHop 0.7s cubic-bezier(0.3, 0, 0.4, 1) infinite alternate;
-}
-@keyframes fxHop {
-  to {
-    transform: translateY(-14px) rotate(-3deg);
-  }
-}
-.fx-bip {
-  animation: fxBip 2.8s ease-in-out infinite;
-}
-@keyframes fxBip {
-  0%,
-  60%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(255, 138, 61, 0);
-    transform: none;
-  }
-  25% {
-    box-shadow: 0 0 0 5px rgba(255, 138, 61, 1);
-    transform: translateY(-8px);
-  }
-}
 
 @layer utilities {
   .text-balance {

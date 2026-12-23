@@ -334,62 +334,10 @@ function LimpaDeverScreen() {
   );
 }
 
-/* ————————————————— Bip TV: os cartões da criança ————————————————— */
-
-function BipTvScreen() {
-  const cards = [
-    { t: 'Dinossauros', c: '#7BC67E', e: '🦕' },
-    { t: 'Fundo do mar', c: '#59B6E8', e: '🐙' },
-    { t: 'Fazenda', c: '#FFD23F', e: '🐮' },
-  ];
-  return (
-    <div style={{ ...screen, background: '#FFF6E6', color: '#3A2E5C' }}>
-      <StatusBar />
-      <div style={{ padding: '8px 22px 0' }}>
-        <div style={{ fontSize: 26, fontWeight: 800, letterSpacing: -0.5 }}>Tocando agora</div>
-        <div style={{ fontSize: 14, color: '#786C98' }}>Cartão lido na sala</div>
-      </div>
-      <div style={{ margin: '34px 20px 0', position: 'relative' }}>
-        <svg width="350" height="34" viewBox="0 0 350 34" style={{ position: 'absolute', top: -29 }} aria-hidden>
-          <path d="M140 3 L175 33 L210 3" fill="none" stroke="#3A2E5C" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <div style={{ position: 'relative', background: '#FF8A3D', borderRadius: 34, padding: 17 }}>
-          <div style={{ height: 196, borderRadius: 21, background: 'linear-gradient(#8FD3F4 0 58%,#7BC67E 58%)', position: 'relative', overflow: 'hidden' }}>
-            <span style={{ position: 'absolute', right: 28, top: 20, width: 44, height: 44, borderRadius: 22, background: '#FFD23F' }} />
-            <span className="fx-hop" style={{ position: 'absolute', left: 104, bottom: 24, fontSize: 92, lineHeight: 1 }}>🦕</span>
-          </div>
-        </div>
-      </div>
-      <div style={{ margin: '20px 20px 0', background: '#fff', borderRadius: 24, padding: 18 }}>
-        <Row style={{ justifyContent: 'space-between', fontSize: 15, fontWeight: 700 }}>
-          <span>Tempo de hoje</span>
-          <span>24 de 40 min</span>
-        </Row>
-        <div style={{ height: 14, borderRadius: 7, background: '#EFE8F7', marginTop: 12, overflow: 'hidden' }}>
-          <div className="fx-fill" style={{ width: '60%', height: '100%', borderRadius: 7, background: '#FF8A3D' }} />
-        </div>
-      </div>
-      <div style={{ margin: '22px 22px 10px', fontSize: 17, fontWeight: 800 }}>Cartões da Clara</div>
-      <Row style={{ gap: 11, padding: '0 20px' }}>
-        {cards.map((c, i) => (
-          <div key={c.t} className={i === 0 ? 'fx-bip' : undefined} style={{ flex: 1, background: '#fff', borderRadius: 20, padding: 9, textAlign: 'center' }}>
-            <div style={{ height: 74, borderRadius: 13, background: c.c, fontSize: 42, lineHeight: '74px' }}>{c.e}</div>
-            <div style={{ margin: '10px auto 0', width: 46 }}>
-              <FakeQr size={46} color="#3A2E5C" />
-            </div>
-            <div style={{ fontSize: 12, fontWeight: 700, margin: '8px 0 3px' }}>{c.t}</div>
-          </div>
-        ))}
-      </Row>
-    </div>
-  );
-}
-
 export const NEW_SCREENS: Record<string, () => JSX.Element> = {
   atendalis: AtendalisScreen,
   passland: PasslandScreen,
   consultoria: ConsultoriaScreen,
   prumo: PrumoScreen,
   'limpa-dever': LimpaDeverScreen,
-  'bip-tv': BipTvScreen,
 };

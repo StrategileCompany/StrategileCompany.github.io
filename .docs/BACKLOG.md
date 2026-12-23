@@ -9,9 +9,9 @@ Proximo ID: T-022
 ## Tasks Ativas
 
 ### T-021 — Nova vitrine: celular 3D no computador, tela cheia no celular
-- **Status:** aguardando aprovação do dono (branch `feat/vitrine-celular`)
-- **Descricao:** troca da cena de ícones espalhados, seis produtos novos, textos por público e
-  seção "Para quem". Pendente de decisão: publicar Bip TV (projeto de parceiro, piloto por convite).
+- **Status:** concluído em 2026-12-23, com aprovação do dono
+- **Descricao:** troca da cena de ícones espalhados, cinco produtos novos, textos por público e
+  seção "Para quem".
 
 ### T-006 — Registrar o site no Google Search Console
 - **Status:** pendente

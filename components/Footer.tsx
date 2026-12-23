@@ -17,6 +17,14 @@ export function Footer() {
               <span className="text-gold-300">.</span>
             </div>
             <p className="mt-3 max-w-[32ch] text-caption text-bone-200/60">{t.footer.tagline}</p>
+            {/* A página de agentes só era alcançada pela faixa da home; no rodapé
+                ela recebe link de todas as páginas do site. */}
+            <Link
+              href={localeHref('/agentes/')}
+              className="mt-4 inline-block text-caption text-bone-200/65 transition-colors duration-200 hover:text-bone-50"
+            >
+              {t.agentes.kicker} →
+            </Link>
             <div className="mt-4 flex flex-col gap-1.5">
               <a
                 href={`mailto:${t.cta.email}`}

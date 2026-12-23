@@ -4,7 +4,7 @@
 
 ## Sobre
 
-Site institucional e portfólio da Strategile Company. Os 18 produtos do estúdio aparecem como
+Site institucional e portfólio da Strategile Company. Os 17 produtos do estúdio aparecem como
 aplicativos de um celular: em 3D no computador (Three.js + tela em HTML) e em tela cheia no
 aparelho de quem visita pelo celular. Next.js 14 estático (GitHub Pages),
 framer-motion + Lenis, bilíngue PT/EN com rota própria por idioma.

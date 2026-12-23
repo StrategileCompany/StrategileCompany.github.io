@@ -5,7 +5,7 @@
 | Rota | Conteúdo |
 |---|---|
 | `/` | Vitrine (celular 3D ou tela cheia) com os públicos → manifesto → prova → capacidades → processo → contato |
-| `/portfolio` | Índice dos 18 produtos em grade de ícones, com a maturidade de cada um |
+| `/portfolio` | Índice dos 17 produtos em grade de ícones, com a maturidade de cada um |
 | `/portfolio/[slug]` | Landing por produto: ícone + tagline + iPhone com tela real, o que faz, capacidades, engenharia, stack, navegação prev/next |
 | `/en`, `/en/portfolio`, `/en/portfolio/[slug]` | O site inteiro em inglês, com URL própria e indexável |
 | `/agentes`, `/en/agentes` | [x] no ar desde 2026-09-16 (`https://www.strategilecompany.com.br/agentes/`, `/en/agentes/`) — divisão de agentes: pitch aprovado (T-019), 3 cartas estáticas sem preço (T-018), CTA único para a vitrine |
@@ -24,7 +24,7 @@
 4. **Idioma**: o toggle PT/EN navega entre `/` e `/en` — a rota é a autoridade sobre o idioma.
    Fora de `/en`, a preferência salva em localStorage e o idioma do navegador decidem.
 
-## Os 18 produtos
+## Os 17 produtos
 
 | # | Produto | Grupo | Para quem | Maturidade |
 |---|---|---|---|---|
@@ -44,8 +44,7 @@
 | 14 | Checkolino | Família e uso pessoal | pais e mães que querem ensinar responsabilidade e dinheiro | produção |
 | 15 | Rotina Infantil | Família e uso pessoal | famílias com crianças de 6 a 12 anos | produção |
 | 16 | Limpa Dever | Família e uso pessoal | pais, professores e quem dá aula de reforço | produção |
-| 17 | Bip TV | Família e uso pessoal | pais de crianças pequenas que querem controlar a tela | desenvolvimento |
-| 18 | TantaGrana | Família e uso pessoal | quem quer controlar o próprio dinheiro, o da casa e o do negócio | desenvolvimento |
+| 17 | TantaGrana | Família e uso pessoal | quem quer controlar o próprio dinheiro, o da casa e o do negócio | desenvolvimento |
 
 > **Layer 1 é o repositório `Rosetta`.** O nome público é sempre *Layer 1*; o repositório ainda
 > não foi renomeado. Não usar "Rosetta", "layerOne", "CAMADA" nem "Dataluz" no site.

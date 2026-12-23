@@ -144,52 +144,6 @@ export const familia: Product[] = [
     stack: ['React', 'TypeScript', 'Vite', 'PWA'],
   },
   {
-    slug: 'bip-tv',
-    name: 'Bip TV',
-    category: { pt: 'TV escolhida pelos pais', en: 'TV chosen by parents' },
-    platform: 'web',
-    status: 'development',
-    accent: '#FF8A3D',
-    iconGradient: ['#FFF3DC', '#FFE3B8'],
-    copy: {
-      pt: {
-        tagline: 'A criança escolhe o cartão. Você escolheu os desenhos.',
-        audience: 'pais de crianças pequenas que querem controlar a tela',
-        essence:
-          'A criança passa um cartão com QR Code no leitor e a TV toca só aquele desenho. Quando termina, termina.',
-        description: [
-          'Você escolhe os vídeos e imprime os cartões. A criança pega um, passa no leitor e o desenho começa na TV. Sem controle remoto, sem busca e sem o próximo vídeo entrando sozinho.',
-          'O tempo de tela do dia é definido por você. Quando ele acaba, a TV avisa com calma e para. A escolha continua sendo da criança, dentro do que a família combinou.',
-        ],
-        capabilities: [
-          'Um cartão por desenho, com QR Code para a criança passar no leitor',
-          'Sem recomendação automática e sem próximo vídeo',
-          'Limite diário de tempo definido pelos pais',
-        ],
-        fact: 'Não existe algoritmo de recomendação no aplicativo: a TV toca apenas os vídeos dos cartões que a família cadastrou.',
-        ask: 'Olá! Vim pelo site e quero saber mais sobre o Bip TV.',
-      },
-      en: {
-        tagline: 'Your child picks the card. You picked the cartoons.',
-        audience: 'parents of young children who want control over the screen',
-        essence:
-          'The child scans a card with a QR code and the TV plays only that cartoon. When it ends, it ends.',
-        description: [
-          'You choose the videos and print the cards. The child takes one, scans it and the cartoon starts on the TV. No remote, no search and no next video starting on its own.',
-          'You set the screen time for the day. When it is over, the TV says so calmly and stops. The choice is still the child\'s, within what the family agreed.',
-        ],
-        capabilities: [
-          'One card per cartoon, with a QR code for the child to scan',
-          'No automatic recommendations and no next video',
-          'A daily time limit set by the parents',
-        ],
-        fact: 'There is no recommendation algorithm in the app: the TV plays only the videos on the cards the family registered.',
-        ask: 'Hi! I came from the site and would like to know more about Bip TV.',
-      },
-    },
-    stack: ['.NET 10', 'ASP.NET Core', 'PostgreSQL', 'SQLite'],
-  },
-  {
     slug: 'tantagrana',
     name: 'TantaGrana',
     category: { pt: 'Finanças pessoais por conversa', en: 'Personal finance by conversation' },

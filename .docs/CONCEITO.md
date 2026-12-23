@@ -3,7 +3,7 @@
 ## O que é
 
 Site institucional e portfólio da **Strategile Company** — o cartão de visitas do estúdio.
-Apresenta os 18 produtos da casa como **aplicativos de um celular**: no computador, um aparelho em
+Apresenta os 17 produtos da casa como **aplicativos de um celular**: no computador, um aparelho em
 3D com a tela viva; no celular, o próprio aparelho do visitante faz esse papel.
 
 ## Para quem
@@ -27,7 +27,7 @@ consultoria, desenvolvimento e IA aplicada. O portfólio é a prova de que o est
 2. **Celular**: sem moldura e sem barra falsa. A página é a tela inicial e o app abre em tela cheia.
 3. **Públicos**: cada cliente em potencial tem um trecho na língua dele, com os apps que servem a
    ele e uma mensagem de WhatsApp já escrita.
-4. **Convite**: as duas casas livres da grade dizem "o próximo pode ser o seu".
+4. **Convite**: as três casas livres da grade dizem "o próximo pode ser o seu".
 5. **Prova e processo**: depois do portfólio, uma faixa de números agregados (sem preços e sem
    avaliações) e as quatro etapas de como o trabalho acontece.
 

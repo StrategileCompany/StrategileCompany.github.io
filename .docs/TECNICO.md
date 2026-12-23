@@ -49,7 +49,7 @@ Operação em `~/umami/README.md`. Backup do banco: diário às 07:58 por `~/scr
 ## Arquitetura
 
 ```
-lib/products.ts            # junta os 18 produtos de lib/catalog/ e expõe os helpers
+lib/products.ts            # junta os 17 produtos de lib/catalog/ e expõe os helpers
 lib/catalog/               # comercio.ts, servicos.ts, familia.ts: cores, copy PT/EN, público, stack, site
 lib/vitrine.ts             # ordem dos ícones na tela inicial, passeio do topo e públicos ("Para quem")
 lib/site.ts                # host canônico, contatos, rotas e helper de hreflang
@@ -61,7 +61,7 @@ components/icons/AppIcon.tsx       # ícones em squircle iOS (glifo por slug)
 components/device/IphoneFrame.tsx  # frame de iPhone CSS (telas 390×844 escaladas via ResizeObserver)
 components/device/screens.tsx      # 10 telas-mock fiéis aos apps reais
 components/device/screens-familia.tsx  # Checkolino e Rotina Infantil + SCREENS com todas as telas
-components/device/screens-novos.tsx    # as 6 telas de 12/2026 (animações fx-* em globals.css)
+components/device/screens-novos.tsx    # as 5 telas de 12/2026 (animações fx-* em globals.css)
 components/home/HomeScene.tsx      # escolhe entre StudioScene (≥1024 px) e PocketScene
 components/vitrine/StudioScene.tsx # computador: celular 3D preso à direita, públicos à esquerda
 components/vitrine/Phone3D.tsx     # palco: canvas do corpo + tela HTML viva na mesma câmera
@@ -85,7 +85,8 @@ scripts/fix-lang.mjs               # pós-build: <html lang="en"> nas páginas d
 
 - **Produto novo entra em três lugares:** `lib/catalog/`, `HOME_APPS` ou `DOCK_APPS` em
   `lib/vitrine.ts` e o glifo em `AppIcon.tsx` (mais a tela em `screens-novos.tsx`). A tela inicial
-  comporta 14 ícones na grade, o convite de duas casas e 4 na dock. Acima de 18, falta lugar.
+  tem 13 ícones na grade, o convite de três casas e 4 na dock. Um 18º produto cabe se o convite
+  encolher para duas casas; acima disso falta lugar.
 - **Celular 3D: duas camadas, uma câmera.** O corpo é Three.js e a tela é HTML com CSS 3D.
   1 unidade = 1 px, distância da câmera = `perspective`, ordem `YXZ`, e X e Z com sinal trocado.
   Mudou a transformação de um lado, mude do outro, senão a tela descola do aparelho.

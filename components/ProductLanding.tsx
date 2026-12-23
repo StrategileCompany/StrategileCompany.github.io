@@ -12,12 +12,40 @@ import { RevealText } from '@/components/RevealText';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
+/**
+ * Páginas de busca do site de cada produto (em português). A landing as lista
+ * em "Guias": é o caminho que o Google segue para achar essas páginas novas, e
+ * quem chega pela vitrine vai direto ao assunto que procura. Os endereços ficam
+ * sem utm de propósito, para não criar cópias da página na busca; o clique é
+ * contado aqui como guia_produto. Página nova num app entra nesta lista.
+ */
+const GUIDES: Record<string, { href: string; label: string }[]> = {
+  transcribr: [
+    { href: 'https://aitranscribr.com/gravador-de-reuniao', label: 'Gravador de reunião com IA' },
+    { href: 'https://aitranscribr.com/transcrever-reuniao', label: 'Como transcrever uma reunião' },
+    { href: 'https://aitranscribr.com/ata-de-reuniao', label: 'Ata de reunião pronta' },
+    { href: 'https://aitranscribr.com/transcrever-audio-em-texto', label: 'Transcrever áudio em texto' },
+    { href: 'https://aitranscribr.com/transcrever-aula', label: 'Transcrever aula' },
+    { href: 'https://aitranscribr.com/transcrever-entrevista', label: 'Transcrever entrevista' },
+    { href: 'https://aitranscribr.com/alternativa-ao-plaud', label: 'Alternativa ao Plaud' },
+  ],
+  checkolino: [
+    { href: 'https://checkolino.vercel.app/quanto-dar-de-mesada/', label: 'Quanto dar de mesada por idade' },
+    { href: 'https://checkolino.vercel.app/tarefas-domesticas-por-idade/', label: 'Tarefas domésticas por idade' },
+    { href: 'https://checkolino.vercel.app/quadro-de-recompensas/', label: 'Quadro de recompensas para crianças' },
+  ],
+  'rotina-infantil': [
+    { href: 'https://rotinainfantil.app.br/quadro-de-rotina-para-imprimir/', label: 'Quadro de rotina para imprimir' },
+  ],
+};
+
 export function ProductLanding({ product }: { product: Product }) {
   const { t, locale, localeHref } = useLanguage();
   const copy = product.copy[locale];
   const { prev, next } = getAdjacentProducts(product.slug);
   const Screen = SCREENS[product.slug];
   const siteHref = productSiteHref(product);
+  const guides = GUIDES[product.slug] ?? [];
 
   return (
     <article className="relative bg-ink-950">
@@ -277,6 +305,50 @@ export function ProductLanding({ product }: { product: Product }) {
           </div>
         </div>
       </section>
+
+      {/* ——— Guias: páginas de busca do site do produto ———
+          Link sem utm (evita cópias na busca) e sem nofollow, para o Google
+          seguir; o clique vira guia_produto no Umami (ClickTracking lê data-evento). */}
+      {guides.length > 0 && (
+        <section aria-labelledby="guias" className="px-6 pb-24 sm:px-10 lg:pb-32">
+          <div className="container-editorial grid gap-10 lg:grid-cols-[0.35fr_0.65fr]">
+            <div>
+              <h2 id="guias" className="font-display font-light text-h2 text-bone-50">
+                {locale === 'en' ? 'Guides' : 'Guias'}
+              </h2>
+              <p className="mt-3 text-body text-bone-200/60">
+                {locale === 'en'
+                  ? 'Practical answers on the product site, in Portuguese.'
+                  : 'Respostas práticas no site do produto.'}
+              </p>
+            </div>
+            <ul className="grid gap-x-8 sm:grid-cols-2">
+              {guides.map((guide) => (
+                <li key={guide.href} className="border-t border-bone-100/10">
+                  <a
+                    href={guide.href}
+                    target="_blank"
+                    rel="noopener"
+                    hrefLang="pt-BR"
+                    data-evento="guia_produto"
+                    data-produto={product.slug}
+                    className="group flex items-center justify-between gap-4 py-4 text-body text-bone-100/85 transition-colors hover:text-gold-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300/70"
+                  >
+                    {guide.label}
+                    <span
+                      aria-hidden
+                      className="transition-transform duration-300 group-hover:translate-x-1"
+                      style={{ color: product.accent }}
+                    >
+                      ↗
+                    </span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* ——— Navegação entre projetos ——— */}
       <nav aria-label={t.nav.portfolio} className="border-t border-bone-100/8 px-6 sm:px-10">

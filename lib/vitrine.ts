@@ -2,7 +2,7 @@ import { CONTACT_WHATSAPP } from './site';
 import type { Locale } from './i18n/dictionary';
 
 /**
- * A tela inicial da vitrine: 14 ícones na grade e 4 na dock. As duas últimas
+ * A tela inicial da vitrine: 13 ícones na grade e 4 na dock. As três últimas
  * casas da quarta linha são o convite "o próximo pode ser o seu". Todo slug de
  * lib/products.ts precisa estar em uma das duas listas.
  */
@@ -17,7 +17,6 @@ export const HOME_APPS = [
   'prumo',
   'checkolino',
   'rotina-infantil',
-  'bip-tv',
   'limpa-dever',
   '2afinder',
   'tantagrana',
@@ -25,7 +24,7 @@ export const HOME_APPS = [
 export const DOCK_APPS = ['strategile', 'xpid', 'layer-one', 'transcribr'];
 
 /** Ordem em que o celular do computador abre os apps sozinho, até alguém mexer. */
-export const TOUR = ['atendalis', 'strategile', 'limpa-dever', 'app-igreja', 'consultoria', 'bip-tv', 'xpid', 'passland'];
+export const TOUR = ['atendalis', 'strategile', 'limpa-dever', 'app-igreja', 'consultoria', 'xpid', 'passland'];
 
 type SegmentCopy = {
   /** Rótulo curto da pílula no topo: "Tenho uma loja" */
@@ -175,13 +174,13 @@ export const segments: Segment[] = [
   },
   {
     id: 'familias',
-    apps: ['checkolino', 'rotina-infantil', 'bip-tv', 'limpa-dever'],
+    apps: ['checkolino', 'rotina-infantil', 'limpa-dever'],
     copy: {
       pt: {
         chip: 'Família ou escola',
         kicker: 'Para famílias e professores',
         title: 'Menos cobrança em casa, mais autonomia para a criança.',
-        body: 'Ela vê o que tem para hoje, conclui e acompanha a própria recompensa. Você escolhe os desenhos que passam na TV e imprime de novo a atividade que já foi respondida.',
+        body: 'Ela vê o que tem para hoje, conclui e acompanha a própria recompensa. A atividade da escola que já foi respondida volta em branco, pronta para imprimir de novo.',
         action: 'Falar sobre os apps de família',
         ask: 'Olá! Vim pelo site e quero saber mais sobre os aplicativos para famílias.',
       },
@@ -189,7 +188,7 @@ export const segments: Segment[] = [
         chip: 'Family or school',
         kicker: 'For families and teachers',
         title: 'Less nagging at home, more autonomy for your child.',
-        body: 'They see what today holds, finish it and follow their own reward. You choose the cartoons that play on TV and print again the worksheet that was already filled in.',
+        body: 'They see what today holds, finish it and follow their own reward. The school worksheet that was already filled in comes back blank, ready to print again.',
         action: 'Talk about the family apps',
         ask: 'Hi! I came from the site and would like to know more about the family apps.',
       },

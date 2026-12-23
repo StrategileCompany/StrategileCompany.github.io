@@ -134,12 +134,12 @@ const Home = memo(function Home({ onOpen, disabled }: { onOpen: (slug: string) =
         <HomeIcon key={slug} slug={slug} onOpen={onOpen} disabled={disabled} label />
       ))}
 
-      {/* As duas casas livres da grade são do próximo cliente */}
+      {/* As três casas livres da grade são do próximo cliente */}
       <a
         href="#contato"
         tabIndex={disabled ? -1 : 0}
         className="glass absolute flex flex-col justify-center rounded-[22px] px-4 transition-colors hover:bg-white/15"
-        style={{ left: COL(2) - 37, top: GRID_TOP + 3 * ROW - 3, width: 162, height: 82 }}
+        style={{ left: COL(1) - 37, top: GRID_TOP + 3 * ROW - 3, width: 249, height: 82 }}
       >
         <span className="text-[14px] font-semibold leading-tight">{t.vitrine.yours}</span>
         <span className="mt-1 text-[12px] leading-tight text-gold-200">{t.vitrine.yoursAction}</span>

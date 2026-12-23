@@ -62,7 +62,7 @@ export function PocketScene() {
             {HOME_APPS.map((slug, i) => (
               <PocketIcon key={slug} slug={slug} index={i} onOpen={open} label />
             ))}
-            <a href="#contato" className="glass pocket-pop col-span-2 mx-1 flex flex-col justify-center self-start rounded-[20px] px-3.5 py-2.5" style={{ animationDelay: '.42s' }}>
+            <a href="#contato" className="glass pocket-pop col-span-3 mx-1 flex flex-col justify-center self-start rounded-[20px] px-3.5 py-2.5" style={{ animationDelay: '.42s' }}>
               <span className="text-[0.875rem] font-semibold leading-tight text-bone-50">{t.vitrine.yours}</span>
               <span className="mt-1 text-[0.8125rem] leading-tight text-gold-200">{t.vitrine.yoursAction}</span>
             </a>
@@ -70,7 +70,7 @@ export function PocketScene() {
 
           <div className="glass mt-[min(1rem,1.5svh)] grid grid-cols-4 rounded-[30px] py-[min(.75rem,1.5svh)]">
             {DOCK_APPS.map((slug, i) => (
-              <PocketIcon key={slug} slug={slug} index={14 + i} onOpen={open} />
+              <PocketIcon key={slug} slug={slug} index={HOME_APPS.length + 1 + i} onOpen={open} />
             ))}
           </div>
         </div>

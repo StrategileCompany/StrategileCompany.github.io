@@ -13,7 +13,6 @@ export const APPLICATION_CATEGORY: Record<string, string> = {
   tantagrana: 'FinanceApplication',
   consultoria: 'FinanceApplication',
   'limpa-dever': 'EducationalApplication',
-  'bip-tv': 'EntertainmentApplication',
   '2afinder': 'ShoppingApplication',
 };
 

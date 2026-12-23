@@ -342,21 +342,6 @@ function LimpaDeverGlyph(_: GlyphProps) {
   );
 }
 
-/** A TV laranja com antena (icone.svg do Bip TV). */
-function BipTvGlyph(_: GlyphProps) {
-  return (
-    <g transform="translate(16 14) scale(0.6875)">
-      <path d="M46 14 L64 32 L82 14" fill="none" stroke="#3A2E5C" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
-      <rect x="8" y="30" width="112" height="84" rx="18" fill="#FF8A3D" />
-      <rect x="20" y="42" width="72" height="60" rx="12" fill="#3A2E5C" />
-      <path d="M48 58 L70 72 L48 86 Z" fill="#FFD23F" />
-      <circle cx="106" cy="56" r="7" fill="#3A2E5C" />
-      <circle cx="106" cy="78" r="7" fill="#3A2E5C" />
-      <rect x="99" y="92" width="14" height="6" rx="3" fill="#3A2E5C" />
-    </g>
-  );
-}
-
 const GLYPHS: Record<string, (p: GlyphProps) => JSX.Element> = {
   strategile: StrategileGlyph,
   tamarkado: TamarkadoGlyph,
@@ -375,7 +360,6 @@ const GLYPHS: Record<string, (p: GlyphProps) => JSX.Element> = {
   consultoria: ConsultoriaGlyph,
   prumo: PrumoGlyph,
   'limpa-dever': LimpaDeverGlyph,
-  'bip-tv': BipTvGlyph,
 };
 
 export type AppIconProps = {
