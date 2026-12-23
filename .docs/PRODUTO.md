@@ -33,7 +33,7 @@
 | 3 | Layer 1 | Comércio | diretores e gestores de empresas que já têm ERP | produção |
 | 4 | Xpid | Comércio | vendedores autônomos e comerciantes de bairro | produção |
 | 5 | 2aFinder | Comércio | quem compra pela internet e quer decidir sem abrir vinte abas | produção |
-| 6 | Atendalis | Serviços e gestão | barbearias, salões, clínicas, estética e consultórios | desenvolvimento |
+| 6 | Atendalis | Serviços e gestão | dentistas, clínicas, salões, barbearias, estética e maquiagem | produção |
 | 7 | TaMarkado | Serviços e gestão | equipes com vários profissionais e uma carteira de clientes para cuidar | desenvolvimento |
 | 8 | Roteiro Temporada | Serviços e gestão | gestores de imóveis de temporada, proprietários e anfitriões | produção |
 | 9 | AppIgreja | Serviços e gestão | pastores, tesoureiros, secretarias e membros | produção |
