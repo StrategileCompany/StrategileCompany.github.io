@@ -8,7 +8,10 @@ import { absoluteUrl, alternatesFor, localePath } from '@/lib/site';
 type Props = { params: { slug: string } };
 
 export function generateStaticParams() {
-  return getProductSlugs().map((slug) => ({ slug }));
+  // O Strategile tem página de vendas própria em app/portfolio/strategile/.
+  return getProductSlugs()
+    .filter((slug) => slug !== 'strategile')
+    .map((slug) => ({ slug }));
 }
 
 export function generateMetadata({ params }: Props): Metadata {

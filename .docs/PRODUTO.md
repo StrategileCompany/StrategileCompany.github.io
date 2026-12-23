@@ -7,6 +7,7 @@
 | `/` | Hero coreografado → tela inicial interativa → manifesto → prova → capacidades → processo → contato |
 | `/portfolio` | Índice dos 12 produtos em grade de ícones, com a maturidade de cada um |
 | `/portfolio/[slug]` | Landing por produto: ícone + tagline + iPhone com tela real, o que faz, capacidades, engenharia, stack, navegação prev/next |
+| `/portfolio/strategile` | Página de vendas do Strategile (só PT), no lugar da landing genérica: a promessa, demonstração clicável do pedido de compra, três dores, dúvidas e WhatsApp como único próximo passo. Em inglês segue a landing genérica |
 | `/en`, `/en/portfolio`, `/en/portfolio/[slug]` | O site inteiro em inglês, com URL própria e indexável |
 | `/agentes`, `/en/agentes` | [x] no ar desde 2026-09-16 (`https://www.strategilecompany.com.br/agentes/`, `/en/agentes/`) — divisão de agentes: pitch aprovado (T-019), 3 cartas estáticas sem preço (T-018), CTA único para a vitrine |
 | `/sitemap.xml`, `/robots.txt` | Gerados por `app/sitemap.ts` e `app/robots.ts` |
@@ -41,6 +42,18 @@
 
 > **Layer 1 é o repositório `Rosetta`.** O nome público é sempre *Layer 1*; o repositório ainda
 > não foi renomeado. Não usar "Rosetta", "layerOne", "CAMADA" nem "Dataluz" no site.
+
+## Página de vendas do Strategile
+
+- **Para quem:** dono de rede de lojas, no celular. Não é a página da Strategile Company.
+- **Três dores:** loja que compra o que a outra tem parado, pedido feito de memória, preço de
+  fornecedor sem comparação. São as três que o produto já resolve de ponta a ponta na compra.
+- **Demonstração:** a conta é a da tela de Pedidos do produto, em versão curta
+  (`lib/strategile-demo.ts`). **Lojas, produtos, marcas e preços são inventados** e a tela diz isso.
+  Dado de cliente real nunca entra ali.
+- **Sem número de resultado** até existir um medido e autorizado por um cliente.
+- **Medição:** toque na demonstração = evento `demo_strategile`; WhatsApp = `contato_whatsapp`, com a
+  seção de origem (`inicio`, `demonstracao`, `comecar`, `topo`).
 
 ## Divisão de agentes (subpágina)
 
