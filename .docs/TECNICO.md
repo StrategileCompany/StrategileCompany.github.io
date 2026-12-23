@@ -74,6 +74,9 @@ components/home/AgentesCallout.tsx # faixa + botão para /agentes entre Capabili
 components/agentes/AgentesPage.tsx # /agentes e /en/agentes: hero, pitch, cartas, CTA para a vitrine
 components/StructuredData.tsx      # JSON-LD Organization + WebSite
 components/ProductLanding.tsx      # landing por produto (/portfolio/[slug]), com botão para o site do app
+app/portfolio/strategile/page.tsx  # página de vendas do Strategile; o slug sai do generateStaticParams de [slug]
+components/strategile/             # StrategilePage (servidor, sem framer) + OrderDemo (demonstração clicável)
+lib/strategile-demo.ts             # dados inventados e a conta da demonstração
 components/ShaderBackdrop.tsx      # fragment shader 2D (fbm simplex, ink+gold)
 scripts/fix-lang.mjs               # pós-build: <html lang="en"> nas páginas de /en
 ```

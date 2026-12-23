@@ -15,6 +15,7 @@ import { useEffect } from 'react';
  *   agentes            /agentes/
  *   vitrine_agentes    vitrine externa dos agentes
  *   site_produto       botão "Conhecer" da landing do produto (data: { produto, origem })
+ *   demo_strategile    toque na demonstração do Strategile (data: { produto = o que foi tocado, origem })
  *   link_externo       qualquer outro domínio (data: { destino })
  *
  * Um elemento pode forçar o nome com data-evento="..." (e o produto com

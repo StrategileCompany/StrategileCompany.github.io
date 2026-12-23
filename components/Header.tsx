@@ -5,12 +5,18 @@ import { m, useScroll, useTransform } from 'framer-motion';
 import { Logo } from '@/components/Logo';
 import { LangToggle } from '@/components/LangToggle';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
+import { STRATEGILE_WHATSAPP } from '@/lib/strategile-venda';
 
 export function Header() {
   const { t, localeHref } = useLanguage();
   const pathname = usePathname();
   const isHome = pathname === '/' || pathname === '/en' || pathname === '/en/';
   const prefix = isHome ? '' : localeHref('/');
+
+  // Na página de vendas do Strategile o botão do topo leva a mensagem dela.
+  const whatsappHref = pathname?.startsWith('/portfolio/strategile')
+    ? STRATEGILE_WHATSAPP
+    : `https://wa.me/${t.cta.whatsapp}?text=${encodeURIComponent(t.cta.whatsappText)}`;
 
   const { scrollY } = useScroll();
   const bg = useTransform(scrollY, [0, 120], ['rgba(10,10,10,0)', 'rgba(10,10,10,0.72)']);
@@ -48,7 +54,7 @@ export function Header() {
               origem "topo". */}
           {t.cta.whatsapp && (
             <a
-              href={`https://wa.me/${t.cta.whatsapp}?text=${encodeURIComponent(t.cta.whatsappText)}`}
+              href={whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 rounded-full bg-bone-50 px-3 py-2 sm:px-3.5 sm:py-1.5 text-eyebrow font-medium text-ink-950 transition-colors duration-200 hover:bg-gold-100"
