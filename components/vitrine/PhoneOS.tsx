@@ -39,6 +39,8 @@ export function PhoneOS({ open, still, onOpen, onHome }: Props) {
 
   return (
     <div className="relative h-full w-full select-none overflow-hidden" style={{ background: '#0A0A0A' }}>
+      {/* Fora da camada que encolhe: ao abrir um app só os ícones recuam */}
+      <div className="wallpaper absolute inset-0" />
       <m.div
         className="absolute inset-0"
         initial={false}
@@ -116,7 +118,6 @@ const Home = memo(function Home({ onOpen, disabled }: { onOpen: (slug: string) =
 
   return (
     <div className="absolute inset-0 text-bone-50" style={{ fontFamily: '-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif' }}>
-      <div className="wallpaper absolute inset-0" />
       <div className="absolute inset-x-0 top-0 flex h-[54px] items-end justify-between px-9 pb-1.5 text-[15px] font-semibold">
         <span>{now.time}</span>
         <Battery />
