@@ -7,6 +7,7 @@ import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { AppIcon } from '@/components/icons/AppIcon';
 import { IphoneFrame } from '@/components/device/IphoneFrame';
 import { SCREENS } from '@/components/device/screens-familia';
+import { whatsappHref } from '@/lib/vitrine';
 import { RevealText } from '@/components/RevealText';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -99,6 +100,9 @@ export function ProductLanding({ product }: { product: Product }) {
             >
               {copy.essence}
             </m.p>
+            <p className="mt-4 max-w-[52ch] text-body-sm text-gold-200">
+              {t.vitrine.forLabel} {copy.audience}.
+            </p>
 
             <m.div
               initial={{ opacity: 0, y: 12 }}
@@ -137,29 +141,40 @@ export function ProductLanding({ product }: { product: Product }) {
               </span>
             </m.div>
 
-            {/* Sem este botão a landing era beco sem saída: quem se interessava
-                pelo produto não tinha como chegar a ele. A origem vai na URL
-                (productSiteHref) e o clique vira o evento site_produto. */}
-            {siteHref && (
-              <m.div
-                initial={{ opacity: 0, y: 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.7, delay: 0.8, ease: EASE }}
-                className="mt-8"
-              >
+            {/* Sem estes botões a landing era beco sem saída. O do WhatsApp já leva
+                a mensagem do app; o do site leva a origem (productSiteHref). */}
+            <m.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.8, ease: EASE }}
+              className="mt-8 flex flex-wrap items-center gap-3"
+            >
+              {siteHref && (
                 <a
                   href={siteHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   data-evento="site_produto"
                   data-produto={product.slug}
-                  className="inline-flex items-center gap-2.5 rounded-full px-6 py-3 text-body font-medium text-ink-950 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300/70"
+                  className="inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-6 text-body-sm font-medium text-ink-950 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold-300/70"
                   style={{ background: product.accent }}
                 >
                   {locale === 'en' ? 'Visit' : 'Conhecer o'} {product.name} <span aria-hidden>↗</span>
                 </a>
-              </m.div>
-            )}
+              )}
+              <a
+                href={whatsappHref(copy.ask)}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-evento="contato_whatsapp"
+                data-produto={product.slug}
+                className={`inline-flex min-h-[48px] items-center gap-2.5 rounded-full px-6 text-body-sm font-medium transition-colors ${
+                  siteHref ? 'border border-bone-100/25 text-bone-100 hover:border-gold-300/60' : 'bg-bone-50 text-ink-950 hover:bg-gold-100'
+                }`}
+              >
+                {t.vitrine.talk} <span aria-hidden>↗</span>
+              </a>
+            </m.div>
           </div>
 
           <m.div

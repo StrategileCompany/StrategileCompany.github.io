@@ -4,8 +4,8 @@
 
 | Rota | Conteúdo |
 |---|---|
-| `/` | Hero coreografado → tela inicial interativa → manifesto → prova → capacidades → processo → contato |
-| `/portfolio` | Índice dos 12 produtos em grade de ícones, com a maturidade de cada um |
+| `/` | Vitrine (celular 3D ou tela cheia) com os públicos → manifesto → prova → capacidades → processo → contato |
+| `/portfolio` | Índice dos 17 produtos em grade de ícones, com a maturidade de cada um |
 | `/portfolio/[slug]` | Landing por produto: ícone + tagline + iPhone com tela real, o que faz, capacidades, engenharia, stack, navegação prev/next |
 | `/en`, `/en/portfolio`, `/en/portfolio/[slug]` | O site inteiro em inglês, com URL própria e indexável |
 | `/agentes`, `/en/agentes` | [x] no ar desde 2026-09-16 (`https://www.strategilecompany.com.br/agentes/`, `/en/agentes/`) — divisão de agentes: pitch aprovado (T-019), 3 cartas estáticas sem preço (T-018), CTA único para a vitrine |
@@ -14,30 +14,37 @@
 
 ## Fluxos principais
 
-1. **Descoberta**: scroll no hero → ícones se montam na grade 4×3 → hover abre o app no iPhone →
-   clique abre a landing → botão "Conhecer" leva ao site do app (quando ele tem um).
-2. **Mobile**: hero limpo → grade 3 colunas estilo tela inicial → tap abre a landing (sem hover).
+1. **Descoberta no computador**: o celular 3D abre apps sozinho no topo e para quando o visitante
+   chega perto. Clique num ícone abre o app no aparelho e o texto ao lado. Rolando a página, cada
+   trecho fala com um público e o celular mostra o app dele.
+2. **Descoberta no celular**: a primeira tela é a tela inicial. Toque abre o app em tela cheia com
+   uma folha de texto; voltar fecha. Abaixo, um cartão por público.
 3. **Contato**: WhatsApp é o botão principal (`wa.me/5522997552969`, com mensagem pré-preenchida
    no idioma da página) e o e-mail (`mailto:strategilesoftware@gmail.com`) é o segundo.
 4. **Idioma**: o toggle PT/EN navega entre `/` e `/en` — a rota é a autoridade sobre o idioma.
    Fora de `/en`, a preferência salva em localStorage e o idioma do navegador decidem.
 
-## Os 12 produtos (ordem da grade)
+## Os 17 produtos
 
-| # | Produto | Setor | Maturidade |
-|---|---|---|---|
-| 1 | Strategile | Inteligência de varejo multi-loja | produção |
-| 2 | TaMarkado | Agendamento e gestão de clientes | desenvolvimento |
-| 3 | Xpid | Vendas offline-first para autônomos | produção |
-| 4 | Roteiro Temporada | Gestão de locação de temporada | produção |
-| 5 | Layer 1 | Gestão sob medida sobre o ERP existente | produção |
-| 6 | AppIgreja | Gestão eclesiástica multi-igreja | produção |
-| 7 | SmartScan | Coleta e conferência de estoque | produção |
-| 8 | TantaGrana | Finanças pessoais com IA | desenvolvimento |
-| 9 | 2aFinder | Comparador de preços LLM-first | produção |
-| 10 | Transcribr | Gravação e transcrição com IA | produção |
-| 11 | Checkolino | Tarefas de casa e mesada | produção |
-| 12 | Rotina Infantil | Rotina visual para crianças | produção |
+| # | Produto | Grupo | Para quem | Maturidade |
+|---|---|---|---|---|
+| 1 | Strategile | Comércio | diretores, compradores e gerentes de redes de lojas | produção |
+| 2 | SmartScan | Comércio | donos de loja, gerentes, repositores e vendedores de balcão | produção |
+| 3 | Layer 1 | Comércio | diretores e gestores de empresas que já têm ERP | produção |
+| 4 | Xpid | Comércio | vendedores autônomos e comerciantes de bairro | produção |
+| 5 | 2aFinder | Comércio | quem compra pela internet e quer decidir sem abrir vinte abas | produção |
+| 6 | Atendalis | Serviços e gestão | barbearias, salões, clínicas, estética e consultórios | desenvolvimento |
+| 7 | TaMarkado | Serviços e gestão | equipes com vários profissionais e uma carteira de clientes para cuidar | desenvolvimento |
+| 8 | Roteiro Temporada | Serviços e gestão | gestores de imóveis de temporada, proprietários e anfitriões | produção |
+| 9 | AppIgreja | Serviços e gestão | pastores, tesoureiros, secretarias e membros | produção |
+| 10 | passLand | Serviços e gestão | igrejas, produtores e organizadores de congressos e cursos | desenvolvimento |
+| 11 | ConsultorIA | Serviços e gestão | donos de pequenas e médias empresas e seus consultores | produção |
+| 12 | Prumo | Serviços e gestão | consultorias e equipes de processos e qualidade | produção |
+| 13 | Transcribr | Serviços e gestão | quem faz reunião, entrevista ou atendimento e precisa do registro | produção |
+| 14 | Checkolino | Família e uso pessoal | pais e mães que querem ensinar responsabilidade e dinheiro | produção |
+| 15 | Rotina Infantil | Família e uso pessoal | famílias com crianças de 6 a 12 anos | produção |
+| 16 | Limpa Dever | Família e uso pessoal | pais, professores e quem dá aula de reforço | produção |
+| 17 | TantaGrana | Família e uso pessoal | quem quer controlar o próprio dinheiro, o da casa e o do negócio | desenvolvimento |
 
 > **Layer 1 é o repositório `Rosetta`.** O nome público é sempre *Layer 1*; o repositório ainda
 > não foi renomeado. Não usar "Rosetta", "layerOne", "CAMADA" nem "Dataluz" no site.
@@ -65,9 +72,7 @@ Divisão comercial nova: a Strategile vende **agentes de IA que tocam setores in
 
 **Restrições que valem para esta subpágina:**
 
-- **"Agentes" não entra na grade de ícones.** A cena assume `products.length`: `SCATTER` precisa
-  de uma entrada por produto e `GRID_COLS × GRID_ROWS` precisa comportar todos — posição faltando
-  vira `undefined` e derruba a cena. É divisão de serviço, não 13º produto do portfólio.
+- **"Agentes" não entra na tela inicial.** É divisão de serviço, não produto do portfólio.
 - **Dados estáticos, não `fetch`.** `output: export` resolve `fetch` no build; VPS fora do ar
   viraria deploy quebrado. Além disso as 3 cartas de hoje têm preço `null` e atributo sem valor.
 - **Sem preço na subpágina** enquanto valer a regra de conteúdo abaixo (decisão do dono pendente,
@@ -80,6 +85,7 @@ Divisão comercial nova: a Strategile vende **agentes de IA que tocam setores in
 - **Nunca** exibir avaliações de usuários nem preços
 - Prova social só em números agregados e setores atendidos — nunca nome de cliente sem autorização
 - Pouco foco nos sócios — o protagonista é o portfólio e a capacidade técnica
+- Cada texto usa a língua de quem usa o app (`audience`), sem jargão técnico fora de `fact` e `stack`
 - Texto curto por produto: tagline, essência (1–2 frases), 2 parágrafos, 3 capacidades, 1 fato de
   engenharia
 - **Só afirmar o que está de pé.** A copy de cada produto sai do código e da documentação real
