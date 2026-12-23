@@ -7,13 +7,13 @@ export const servicos: Product[] = [
     name: 'Atendalis',
     category: { pt: 'Agenda e fila para atendimento', en: 'Booking & queue for service counters' },
     platform: 'web',
-    status: 'development',
+    status: 'production',
     accent: '#FFB693',
     iconGradient: ['#4A1A45', '#34102F'],
     copy: {
       pt: {
         tagline: 'A agenda anda enquanto você atende.',
-        audience: 'barbearias, salões, clínicas, estética e consultórios',
+        audience: 'dentistas, clínicas, salões, barbearias, estética e maquiagem',
         essence:
           'O cliente marca pelo link ou pelo QR Code do balcão, sem criar conta. Você aceita ou remarca falando, sem largar a tesoura nem tirar a luva.',
         description: [
@@ -30,7 +30,7 @@ export const servicos: Product[] = [
       },
       en: {
         tagline: 'Your schedule moves while you work.',
-        audience: 'barbershops, salons, clinics, aesthetics and private practices',
+        audience: 'dentists, clinics, salons, barbershops, aesthetics and make-up',
         essence:
           'Clients book through a link or the QR code on the counter, with no account. You accept or reschedule by speaking, without putting down the scissors.',
         description: [
@@ -47,6 +47,7 @@ export const servicos: Product[] = [
       },
     },
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'PWA', 'Vosk'],
+    site: 'https://agenda.blackfindr.com.br/',
   },
   {
     slug: 'tamarkado',
