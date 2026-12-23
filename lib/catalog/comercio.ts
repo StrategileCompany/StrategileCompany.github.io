@@ -232,5 +232,6 @@ export const comercio: Product[] = [
       },
     },
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Turborepo', 'Node.js'],
+    site: 'https://2afinder.com/',
   },
 ];

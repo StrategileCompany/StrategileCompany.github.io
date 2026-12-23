@@ -20,6 +20,11 @@ const EASE = [0.16, 1, 0.3, 1] as const;
  * contado aqui como guia_produto. Página nova num app entra nesta lista.
  */
 const GUIDES: Record<string, { href: string; label: string }[]> = {
+  atendalis: [
+    { href: 'https://agenda.blackfindr.com.br/dentistas', label: 'Agenda para consultório odontológico' },
+    { href: 'https://agenda.blackfindr.com.br/saloes', label: 'Agenda para salão de beleza com equipe' },
+    { href: 'https://agenda.blackfindr.com.br/barbearias', label: 'Agenda e fila para barbearia' },
+  ],
   transcribr: [
     { href: 'https://aitranscribr.com/gravador-de-reuniao', label: 'Gravador de reunião com IA' },
     { href: 'https://aitranscribr.com/transcrever-reuniao', label: 'Como transcrever uma reunião' },
