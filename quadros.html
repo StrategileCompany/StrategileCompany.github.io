@@ -1,0 +1,6 @@
+<!DOCTYPE html><meta charset="utf-8"><title>quadros</title><style>body{margin:0;background:#777;display:flex;gap:20px;padding:10px}iframe{border:0;width:390px;height:940px;background:#000}</style>
+<script>
+const q=(location.hash.slice(1)||'inicio,demonstracao,dores,tambem').split(',');
+q.forEach(h=>{const f=document.createElement('iframe');f.src='strategile-previa.html';f.title=h;document.body?0:0;addEventListener('DOMContentLoaded',()=>document.body.append(f));
+f.onload=()=>setTimeout(()=>{const w=f.contentWindow;const [id,mais]=h.split('+');const e=w.document.getElementById(id);if(e)w.scrollTo({top:e.getBoundingClientRect().top+w.scrollY-(id==='inicio'?999:60)+(+mais||0),behavior:'instant'})},300)});
+</script><body>
