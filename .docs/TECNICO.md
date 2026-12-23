@@ -49,17 +49,26 @@ Operação em `~/umami/README.md`. Backup do banco: diário às 07:58 por `~/scr
 ## Arquitetura
 
 ```
-lib/products.ts            # fonte de verdade dos 12 produtos (cores reais, copy PT/EN, stack, site)
+lib/products.ts            # junta os 17 produtos de lib/catalog/ e expõe os helpers
+lib/catalog/               # comercio.ts, servicos.ts, familia.ts: cores, copy PT/EN, público, stack, site
+lib/vitrine.ts             # ordem dos ícones na tela inicial, passeio do topo e públicos ("Para quem")
 lib/site.ts                # host canônico, contatos, rotas e helper de hreflang
 lib/agentes.ts             # VITRINE_URL + 3 cartas estáticas PT/EN da divisão de agentes (sem fetch, sem preço)
 lib/i18n/                  # dicionário PT/EN + LanguageProvider (rota > localStorage > navigator)
 app/robots.ts, sitemap.ts  # SEO gerado a partir de lib/site.ts
 app/en/**                  # o site inteiro em inglês, com URL própria
-components/icons/AppIcon.tsx       # 12 ícones SVG autorais em squircle iOS
+components/icons/AppIcon.tsx       # ícones em squircle iOS (glifo por slug)
 components/device/IphoneFrame.tsx  # frame de iPhone CSS (telas 390×844 escaladas via ResizeObserver)
 components/device/screens.tsx      # 10 telas-mock fiéis aos apps reais
 components/device/screens-familia.tsx  # Checkolino e Rotina Infantil + SCREENS com todas as telas
-components/home/HomeScene.tsx      # set-piece: hero + montagem da grade + iPhone interativo
+components/device/screens-novos.tsx    # as 5 telas de 12/2026 (animações fx-* em globals.css)
+components/home/HomeScene.tsx      # escolhe entre StudioScene (≥1024 px) e PocketScene
+components/vitrine/StudioScene.tsx # computador: celular 3D preso à direita, públicos à esquerda
+components/vitrine/Phone3D.tsx     # palco: canvas do corpo + tela HTML viva na mesma câmera
+components/vitrine/phoneModel.ts   # Three.js: titânio, botões, câmeras, luzes (só no computador)
+components/vitrine/PhoneOS.tsx     # tela inicial e abertura dos apps dentro do celular 3D
+components/vitrine/PocketScene.tsx # celular: a tela inicial é a própria página
+components/vitrine/PocketApp.tsx   # celular: app em tela cheia + folha com o texto
 components/home/{Manifesto,Proof,Capabilities,Process,CtaSection}.tsx
 components/home/AgentesCallout.tsx # faixa + botão para /agentes entre Capabilities e Process
 components/agentes/AgentesPage.tsx # /agentes e /en/agentes: hero, pitch, cartas, CTA para a vitrine
@@ -74,26 +83,28 @@ scripts/fix-lang.mjs               # pós-build: <html lang="en"> nas páginas d
 
 ## Gotchas
 
-- **Título do hero (computador) é limitado por largura e altura** (`HERO_TITLE_SIZE` em
-  `DesktopScene.tsx`), e `SCATTER` conta com isso para não cobrir texto. Texto do hero maior ou
-  posição nova: conferir de 1024×768 a 1920×950, em PT e EN.
 - **Opacidade em cor (`bone-100/8`) só existe se o passo estiver na escala.** Fora dela o Tailwind
   não gera a classe, sem avisar, e a borda sai quase branca. `8` e `12` estão em `tailwind.config.ts`.
 
-- **A cena assume `products.length`.** `SCATTER` (posições do hero) precisa ter uma entrada por
-  produto, e `GRID_COLS × GRID_ROWS` precisa comportar todos. Hoje: 12 produtos, grade 4×3. Uma
-  posição faltando vira `undefined` e derruba a cena inteira. Ao passar de doze, acrescente uma
-  linha em `GRID_ROWS` (ou uma coluna) e uma entrada em `SCATTER`.
+- **Produto novo entra em três lugares:** `lib/catalog/`, `HOME_APPS` ou `DOCK_APPS` em
+  `lib/vitrine.ts` e o glifo em `AppIcon.tsx` (mais a tela em `screens-novos.tsx`). A tela inicial
+  tem 13 ícones na grade, o convite de três casas e 4 na dock. Um 18º produto cabe se o convite
+  encolher para duas casas; acima disso falta lugar.
+- **Celular 3D: duas camadas, uma câmera.** O corpo é Three.js e a tela é HTML com CSS 3D.
+  1 unidade = 1 px, distância da câmera = `perspective`, ordem `YXZ`, e X e Z com sinal trocado.
+  Mudou a transformação de um lado, mude do outro, senão a tela descola do aparelho.
+- **O laço 3D dorme.** `Phone3D` só desenha enquanto a mola se move. Animação contínua ali gasta
+  bateria de notebook sem ninguém perceber por quê.
+- **Sem WebGL ou com movimento reduzido** a cena continua: chassi em CSS, sem giro nem passeio.
+- **No celular, abrir um app faz `history.pushState` com a mesma URL**, para o gesto de voltar
+  fechar o app. Feche sempre por `history.back()`, nunca só zerando o estado.
 - **Importe as telas de `screens-familia.tsx`**, não de `screens.tsx`: é ele que exporta o
   `SCREENS` completo. `screens.tsx` passou do tamanho que as ferramentas de edição remota
   aceitam, então telas novas entram num arquivo à parte e são somadas ali.
-- **HomeScene** decide entre `DesktopScene` (≥1024px, cena sticky de 250vh) e `StackedScene`
-  (mobile/reduced-motion) após mount — o HTML SSG é o stacked.
-- **pointer-events na cena**: opacity 0 NÃO desliga pointer events. O hero CTA e o contêiner
-  do iPhone usam pointer-events dirigidos por motion values/classes para não roubar o hover
-  dos ícones (bugs já corrigidos — não regredir).
-- O transform de centralização do iPhone vive num div INTERNO (o framer sobrescreve o
-  transform do contêiner que ele anima).
+- **O HTML estático traz as duas versões do topo** (`lg:hidden` e `hidden lg:block`); depois da
+  hidratação fica só a da largura atual. O `h1` do HTML estático é o do celular.
+- **A coluna de texto do computador é `pointer-events: none`** e cada bloco religa o clique. Sem
+  isso ela cobre o celular 3D e os ícones param de responder.
 - Telas-mock são desenhadas em 390×844 px fixos e escaladas — nunca usar unidades relativas
   dentro delas.
 - **Metadata por rota.** `generateMetadata` de cada landing precisa declarar `openGraph` e

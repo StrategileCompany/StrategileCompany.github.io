@@ -11,6 +11,9 @@ export const APPLICATION_CATEGORY: Record<string, string> = {
   checkolino: 'LifestyleApplication',
   'rotina-infantil': 'LifestyleApplication',
   tantagrana: 'FinanceApplication',
+  consultoria: 'FinanceApplication',
+  'limpa-dever': 'EducationalApplication',
+  '2afinder': 'ShoppingApplication',
 };
 
 /**

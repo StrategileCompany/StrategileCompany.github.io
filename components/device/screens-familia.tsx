@@ -1,6 +1,7 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { StatusBar } from './IphoneFrame';
 import { SCREENS as BASE_SCREENS } from './screens';
+import { NEW_SCREENS } from './screens-novos';
 
 /**
  * Telas-mock dos apps de família (Checkolino e Rotina Infantil), no mesmo
@@ -280,9 +281,10 @@ function RotinaInfantilScreen() {
   );
 }
 
-/** Todas as telas do portfólio: as de screens.tsx mais as dos apps de família. */
+/** Todas as telas do portfólio: screens.tsx, os apps de família e screens-novos.tsx. */
 export const SCREENS: Record<string, () => JSX.Element> = {
   ...BASE_SCREENS,
   checkolino: CheckolinoScreen,
   'rotina-infantil': RotinaInfantilScreen,
+  ...NEW_SCREENS,
 };

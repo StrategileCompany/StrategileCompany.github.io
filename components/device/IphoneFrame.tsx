@@ -118,7 +118,9 @@ export function IphoneFrame({ children, className, shadow = true }: IphoneFrameP
               style={{
                 width: SCREEN_W,
                 height: SCREEN_H,
-                transform: `scale(${scale * (1 - (2 * (bezel * 0.45 + bezel * 0.55)) / width)})`,
+                // A moldura tira o mesmo tanto de px dos dois lados, então a altura
+                // precisa da própria escala: com uma só, sobrava uma faixa preta embaixo
+                transform: `scale(${(width - 2 * bezel) / SCREEN_W}, ${((width * SCREEN_H) / SCREEN_W - 2 * bezel) / SCREEN_H})`,
                 transformOrigin: 'top left',
               }}
             >
@@ -193,6 +195,7 @@ export function StatusBar({ dark = false }: { dark?: boolean }) {
   const color = dark ? '#FFFFFF' : '#0A0A0A';
   return (
     <div
+      className="mock-status"
       style={{
         height: 54,
         display: 'flex',
