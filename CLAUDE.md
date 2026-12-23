@@ -4,9 +4,9 @@
 
 ## Sobre
 
-Site institucional e portfólio da Strategile Company. Os 12 produtos do estúdio aparecem como
-ícones numa "tela inicial" de smartphone; o hover abre cada app num iPhone em CSS com telas
-reais reconstruídas; o clique abre a landing do produto. Next.js 14 estático (GitHub Pages),
+Site institucional e portfólio da Strategile Company. Os 18 produtos do estúdio aparecem como
+aplicativos de um celular: em 3D no computador (Three.js + tela em HTML) e em tela cheia no
+aparelho de quem visita pelo celular. Next.js 14 estático (GitHub Pages),
 framer-motion + Lenis, bilíngue PT/EN com rota própria por idioma.
 
 - Dev: `npm run dev` (porta 3200) · Build: `npm run build` (gera `out/`)

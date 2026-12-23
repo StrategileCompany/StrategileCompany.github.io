@@ -27,16 +27,32 @@ export type Dict = {
     subtitle: string;
     ctaPrimary: string;
     ctaSecondary: string;
-    scrollHint: string;
   };
   homescreen: {
     kicker: string;
     title: string;
     subtitle: string;
-    hoverHint: string;
-    tapHint: string;
-    open: string;
-    phoneTag: string;
+  };
+  /** Vitrine de aplicativos: celular 3D no computador, tela cheia no celular */
+  vitrine: {
+    hintDesktop: string;
+    hintMobile: string;
+    areaLabel: string;
+    /** Vem depois do número de aplicativos, no widget do celular */
+    widget: string;
+    yours: string;
+    yoursAction: string;
+    forLabel: string;
+    back: string;
+    close: string;
+    home: string;
+    details: string;
+    talk: string;
+    visit: string;
+    showScreen: string;
+    showText: string;
+    phoneLabel: string;
+    end: { kicker: string; title: string; body: string };
   };
   manifesto: {
     kicker: string;
@@ -144,19 +160,37 @@ const pt: Dict = {
     titleA: 'Software sob medida',
     titleB: 'para o problema que é só seu.',
     subtitle:
-      'Fazemos consultoria, desenvolvemos sistemas e aplicamos IA onde ela resolve — para automatizar processos, medir resultados e profissionalizar a operação. Confira algumas das nossas criações.',
-    ctaPrimary: 'Ver a tela inicial',
+      'Fazemos consultoria, desenvolvemos sistemas e aplicamos IA para automatizar processos, medir resultados e profissionalizar a operação.',
+    ctaPrimary: 'Encontrar minha área',
     ctaSecondary: 'Falar com um especialista',
-    scrollHint: 'role para abrir',
   },
   homescreen: {
     kicker: 'Portfólio',
     title: 'Nossa tela inicial.',
-    subtitle: 'Alguns dos nossos sistemas. Cada um resolve a operação de um setor. Encoste em um ícone para abrir.',
-    hoverHint: 'Encoste em um ícone',
-    tapHint: 'Toque para conhecer',
-    open: 'Abrir projeto',
-    phoneTag: 'software sob medida',
+    subtitle: 'Nossos aplicativos e para quem cada um foi feito. Escolha um para conhecer.',
+  },
+  vitrine: {
+    hintDesktop: 'Clique em um aplicativo no celular para abrir.',
+    hintMobile: 'Toque em um aplicativo para abrir.',
+    areaLabel: 'Qual é a sua área?',
+    widget: 'aplicativos, cada um feito para uma rotina.',
+    yours: 'O próximo pode ser o seu.',
+    yoursAction: 'Conte o que você precisa',
+    forLabel: 'Para',
+    back: 'Voltar à tela inicial',
+    close: 'Fechar',
+    home: 'Ir para a tela inicial do celular',
+    details: 'Ver a página completa',
+    talk: 'Falar sobre este app',
+    visit: 'Conhecer',
+    showScreen: 'Ver a tela do aplicativo',
+    showText: 'Ver a descrição',
+    phoneLabel: 'Celular com os aplicativos da Strategile Company',
+    end: {
+      kicker: 'Não achou a sua área?',
+      title: 'O próximo aplicativo pode ser o da sua empresa.',
+      body: 'Todos estes sistemas começaram com alguém descrevendo um problema. Conte o seu e dizemos o que dá para construir.',
+    },
   },
   manifesto: {
     kicker: 'Expertise',
@@ -340,19 +374,37 @@ const en: Dict = {
     titleA: 'Custom software',
     titleB: "for a problem that's yours alone.",
     subtitle:
-      "We consult, build systems and apply AI where it actually helps — to automate processes, measure results and professionalize operations. Take a look at some of what we've built.",
-    ctaPrimary: 'See the home screen',
+      "We consult, build systems and apply AI to automate processes, measure results and professionalize operations.",
+    ctaPrimary: 'Find my field',
     ctaSecondary: 'Talk to a specialist',
-    scrollHint: 'scroll to open',
   },
   homescreen: {
     kicker: 'Portfolio',
     title: 'Our home screen.',
-    subtitle: 'Some of our systems. Each one runs the operation of a different sector. Hover an icon to open it.',
-    hoverHint: 'Hover an icon',
-    tapHint: 'Tap to explore',
-    open: 'Open project',
-    phoneTag: 'custom software',
+    subtitle: 'Our apps and who each one was made for. Pick one to learn more.',
+  },
+  vitrine: {
+    hintDesktop: 'Click an app on the phone to open it.',
+    hintMobile: 'Tap an app to open it.',
+    areaLabel: 'What is your field?',
+    widget: 'apps, each made for a real job.',
+    yours: 'The next one could be yours.',
+    yoursAction: 'Tell us what you need',
+    forLabel: 'For',
+    back: 'Back to the home screen',
+    close: 'Close',
+    home: "Go to the phone's home screen",
+    details: 'See the full page',
+    talk: 'Talk about this app',
+    visit: 'Visit',
+    showScreen: 'See the app screen',
+    showText: 'See the description',
+    phoneLabel: 'Phone with the Strategile Company apps',
+    end: {
+      kicker: 'Your field is not here?',
+      title: 'The next app could be the one for your company.',
+      body: 'Every one of these systems began with someone describing a problem. Tell us yours and we will say what can be built.',
+    },
   },
   manifesto: {
     kicker: 'Expertise',

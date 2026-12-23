@@ -74,7 +74,7 @@ StrategileCompany/
 │   └── CtaBlock.tsx
 ├── lib/
 │   ├── cn.ts                      # clsx + tailwind-merge
-│   ├── products.ts                # 12 produtos, bilingue, mockup colors
+│   ├── products.ts                # 18 produtos (dados em lib/catalog/)
 │   ├── team.ts                    # 3 socios, bilingue
 │   └── i18n/
 │       ├── dictionary.ts          # tipo Dict + dicionarios PT e EN

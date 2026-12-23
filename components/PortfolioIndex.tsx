@@ -21,7 +21,7 @@ export function PortfolioIndex() {
         <p className="mt-4 text-body text-bone-200/65">{t.homescreen.subtitle}</p>
       </div>
 
-      <div className="mx-auto mt-16 grid max-w-4xl grid-cols-2 gap-x-6 gap-y-12 justify-items-center sm:grid-cols-3 lg:grid-cols-5">
+      <div className="mx-auto mt-16 grid max-w-5xl grid-cols-2 gap-x-6 gap-y-12 justify-items-center sm:grid-cols-3 lg:grid-cols-6">
         {products.map((p, i) => (
           <m.div
             key={p.slug}

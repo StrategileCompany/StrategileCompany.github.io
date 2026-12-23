@@ -1,12 +1,17 @@
 # BACKLOG — StrategileCompany
 
-Ultima Revisao: 2026-12-22
+Ultima Revisao: 2026-12-23
 Sprint Ativo: —
-Proximo ID: T-021
+Proximo ID: T-022
 
 ---
 
 ## Tasks Ativas
+
+### T-021 — Nova vitrine: celular 3D no computador, tela cheia no celular
+- **Status:** aguardando aprovação do dono (branch `feat/vitrine-celular`)
+- **Descricao:** troca da cena de ícones espalhados, seis produtos novos, textos por público e
+  seção "Para quem". Pendente de decisão: publicar Bip TV (projeto de parceiro, piloto por convite).
 
 ### T-006 — Registrar o site no Google Search Console
 - **Status:** pendente

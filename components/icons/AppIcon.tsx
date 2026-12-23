@@ -279,6 +279,84 @@ function RotinaInfantilGlyph(_: GlyphProps) {
   );
 }
 
+/* ————— Os seis abaixo reproduzem o favicon/ícone do próprio projeto ————— */
+
+/** O "A" de Atendalis com o traço de voz que termina num ponto (icon.svg do app). */
+function AtendalisGlyph(_: GlyphProps) {
+  return (
+    <g transform="scale(1.875)">
+      <path d="M17 48 31 16l14 32" fill="none" stroke="#FFFFFF" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+      <path d="M12 37h38" stroke="#FFB693" strokeWidth="5" strokeLinecap="round" />
+      <circle cx="51" cy="37" r="5.5" fill="#FFB693" />
+    </g>
+  );
+}
+
+/** O ingresso picotado do favicon do passLand. */
+function PasslandGlyph(_: GlyphProps) {
+  return (
+    <g transform="scale(3.75)">
+      <path
+        d="M9 11.5A1.5 1.5 0 0 1 10.5 10h11A1.5 1.5 0 0 1 23 11.5V14a2 2 0 0 0 0 4v2.5A1.5 1.5 0 0 1 21.5 22h-11A1.5 1.5 0 0 1 9 20.5V18a2 2 0 0 0 0-4z"
+        fill="#FFFFFF"
+      />
+      <circle cx="19.5" cy="13" r="1" fill="#3B5BFF" />
+      <circle cx="19.5" cy="19" r="1" fill="#3B5BFF" />
+    </g>
+  );
+}
+
+/** Mostrador do Índice de Saúde: o ConsultorIA não tem ícone próprio, então o
+ *  glifo parte da tela principal dele, com o azul do tema (#6AA6FF). */
+function ConsultoriaGlyph(_: GlyphProps) {
+  return (
+    <g fill="none" strokeLinecap="round">
+      <path d="M34 78 A32 32 0 1 1 86 78" stroke="rgba(255,255,255,0.16)" strokeWidth="9" />
+      <path d="M34 78 A32 32 0 0 1 76 32.5" stroke="#6AA6FF" strokeWidth="9" />
+      <path d="M46 66 L56 56 L64 63 L77 47" stroke="#FFFFFF" strokeWidth="5.5" strokeLinejoin="round" />
+      <circle cx="60" cy="86" r="4" fill="#6AA6FF" />
+    </g>
+  );
+}
+
+/** O fio de prumo: travessão, fio e o peso em losango de latão. */
+function PrumoGlyph(_: GlyphProps) {
+  return (
+    <g transform="scale(1.875)">
+      <rect x="18" y="13" width="28" height="3.5" rx="1.75" fill="#F4F5F6" opacity="0.8" />
+      <rect x="30.75" y="16" width="2.5" height="21" rx="1.25" fill="#F4F5F6" />
+      <path d="M32 34 L42 43 L32 55 L22 43 Z" fill="#A8762C" />
+    </g>
+  );
+}
+
+/** A folha limpa com o visto âmbar (logo.svg do Limpa Dever). */
+function LimpaDeverGlyph(_: GlyphProps) {
+  return (
+    <g transform="scale(0.234375)">
+      <path d="M142 92h178l70 70v258H142z" fill="#FFFFFF" />
+      <path d="M320 92v70h70" fill="#CCFBF1" />
+      <path d="M195 224h142M195 274h112M195 324h132" fill="none" stroke="#134E4A" strokeLinecap="round" strokeWidth="22" />
+      <path d="m303 356 28 28 66-74" fill="none" stroke="#F59E0B" strokeLinecap="round" strokeLinejoin="round" strokeWidth="24" />
+    </g>
+  );
+}
+
+/** A TV laranja com antena (icone.svg do Bip TV). */
+function BipTvGlyph(_: GlyphProps) {
+  return (
+    <g transform="translate(16 14) scale(0.6875)">
+      <path d="M46 14 L64 32 L82 14" fill="none" stroke="#3A2E5C" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+      <rect x="8" y="30" width="112" height="84" rx="18" fill="#FF8A3D" />
+      <rect x="20" y="42" width="72" height="60" rx="12" fill="#3A2E5C" />
+      <path d="M48 58 L70 72 L48 86 Z" fill="#FFD23F" />
+      <circle cx="106" cy="56" r="7" fill="#3A2E5C" />
+      <circle cx="106" cy="78" r="7" fill="#3A2E5C" />
+      <rect x="99" y="92" width="14" height="6" rx="3" fill="#3A2E5C" />
+    </g>
+  );
+}
+
 const GLYPHS: Record<string, (p: GlyphProps) => JSX.Element> = {
   strategile: StrategileGlyph,
   tamarkado: TamarkadoGlyph,
@@ -292,6 +370,12 @@ const GLYPHS: Record<string, (p: GlyphProps) => JSX.Element> = {
   transcribr: TranscribrGlyph,
   checkolino: CheckolinoGlyph,
   'rotina-infantil': RotinaInfantilGlyph,
+  atendalis: AtendalisGlyph,
+  passland: PasslandGlyph,
+  consultoria: ConsultoriaGlyph,
+  prumo: PrumoGlyph,
+  'limpa-dever': LimpaDeverGlyph,
+  'bip-tv': BipTvGlyph,
 };
 
 export type AppIconProps = {

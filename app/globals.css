@@ -78,22 +78,174 @@
   }
 }
 
-/* Flutuação ambiente dos ícones na cena — amplitude controlada por --amp,
-   que a coreografia de scroll reduz a zero quando a grade se forma. */
-.icon-anchor {
-  transform: translate(-50%, -50%);
+/* ————— Vitrine: tela inicial, vidro e entrada dos apps ————— */
+.wallpaper {
+  background:
+    radial-gradient(90% 46% at 82% 4%, rgba(201, 169, 107, 0.5), transparent 70%),
+    radial-gradient(80% 50% at 4% 42%, rgba(74, 26, 69, 0.55), transparent 72%),
+    radial-gradient(100% 48% at 88% 98%, rgba(15, 94, 110, 0.6), transparent 72%),
+    #100e0c;
 }
-.icon-float {
-  animation: iconFloat 7s ease-in-out infinite;
-  will-change: transform;
+.glass {
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.14);
 }
-@keyframes iconFloat {
-  0%,
-  100% {
-    transform: translate(-50%, -50%) translateY(calc(var(--amp, 0px) * -1));
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Só escala: os ícones nunca ficam invisíveis se a animação não rodar */
+.pocket-pop {
+  animation: pocketPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+@keyframes pocketPop {
+  from {
+    transform: scale(0.72);
   }
-  50% {
-    transform: translate(-50%, -50%) translateY(var(--amp, 0px));
+}
+
+/* No celular do visitante a barra de status de verdade já existe */
+.mock-immersive .mock-status {
+  height: 16px !important;
+}
+.mock-immersive .mock-status > * {
+  display: none !important;
+}
+
+/* As partes da tela do app sobem em sequência quando ele abre */
+.app-enter > div > * {
+  animation: appRise 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+.app-enter > div > *:nth-child(2) {
+  animation-delay: 0.08s;
+}
+.app-enter > div > *:nth-child(3) {
+  animation-delay: 0.15s;
+}
+.app-enter > div > *:nth-child(4) {
+  animation-delay: 0.22s;
+}
+.app-enter > div > *:nth-child(5) {
+  animation-delay: 0.29s;
+}
+.app-enter > div > *:nth-child(n + 6) {
+  animation-delay: 0.36s;
+}
+@keyframes appRise {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+/* Gestos das telas-mock (components/device/screens-novos.tsx) */
+.fx-wave {
+  animation: fxWave 0.9s ease-in-out infinite alternate;
+}
+@keyframes fxWave {
+  from {
+    transform: scaleY(0.3);
+  }
+}
+.fx-heard {
+  animation: fxHeard 3.6s ease-in-out infinite;
+}
+@keyframes fxHeard {
+  0%,
+  22% {
+    opacity: 0.25;
+  }
+  40%,
+  88% {
+    opacity: 1;
+  }
+}
+.fx-scan {
+  animation: fxScan 1.7s ease-in-out infinite alternate;
+}
+@keyframes fxScan {
+  to {
+    transform: translateY(198px);
+  }
+}
+.fx-fill {
+  transform-origin: left;
+  animation: fxFill 1.4s 0.4s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes fxFill {
+  from {
+    transform: scaleX(0);
+  }
+}
+.fx-gauge {
+  animation: fxGauge 1.6s 0.35s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes fxGauge {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+.fx-draw {
+  stroke-dasharray: 1;
+  animation: fxDraw 0.6s ease-out backwards;
+}
+@keyframes fxDraw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+.fx-wipe {
+  clip-path: inset(0 0 0 100%);
+  animation: fxWipe 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+.fx-wipe-line {
+  transform: translateX(310px);
+  animation: fxWipeLine 5s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+}
+@keyframes fxWipe {
+  0%,
+  14% {
+    clip-path: inset(0 0 0 0);
+  }
+  52%,
+  100% {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+@keyframes fxWipeLine {
+  0%,
+  14% {
+    transform: translateX(-10px);
+  }
+  52%,
+  100% {
+    transform: translateX(310px);
+  }
+}
+.fx-hop {
+  animation: fxHop 0.7s cubic-bezier(0.3, 0, 0.4, 1) infinite alternate;
+}
+@keyframes fxHop {
+  to {
+    transform: translateY(-14px) rotate(-3deg);
+  }
+}
+.fx-bip {
+  animation: fxBip 2.8s ease-in-out infinite;
+}
+@keyframes fxBip {
+  0%,
+  60%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 138, 61, 0);
+    transform: none;
+  }
+  25% {
+    box-shadow: 0 0 0 5px rgba(255, 138, 61, 1);
+    transform: translateY(-8px);
   }
 }
 
