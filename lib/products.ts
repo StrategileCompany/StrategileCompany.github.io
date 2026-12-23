@@ -301,6 +301,7 @@ export const products: Product[] = [
       },
     },
     stack: ['React', 'TypeScript', 'Material-UI', 'Node.js', 'PostgreSQL'],
+    site: 'https://www.appigreja.com/',
   },
   {
     slug: 'smart-scan',
