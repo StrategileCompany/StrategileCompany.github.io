@@ -1,15 +1,17 @@
 'use client';
 
+import Link from 'next/link';
 import { m } from 'framer-motion';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
+import { SOB_MEDIDA_PATH } from '@/lib/sob-medida';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
 export function Capabilities() {
-  const { t } = useLanguage();
+  const { t, locale } = useLanguage();
 
   return (
-    <section className="relative bg-ink-950 px-6 pb-32 pt-24 sm:px-10 lg:pb-44 lg:pt-32">
+    <section id="capacidades" className="relative bg-ink-950 px-6 pb-32 pt-24 sm:px-10 lg:pb-44 lg:pt-32">
       <div className="container-editorial">
         <m.p
           initial={{ opacity: 0, y: 12 }}
@@ -54,6 +56,15 @@ export function Capabilities() {
             </m.div>
           ))}
         </div>
+
+        {locale === 'pt' && (
+          <Link
+            href={SOB_MEDIDA_PATH}
+            className="mt-8 inline-flex min-h-11 items-center gap-2 text-body text-gold-200 underline decoration-gold-200/40 underline-offset-8 transition-colors hover:text-gold-100"
+          >
+            Quando vale a pena um sistema sob medida <span aria-hidden>→</span>
+          </Link>
+        )}
       </div>
     </section>
   );
