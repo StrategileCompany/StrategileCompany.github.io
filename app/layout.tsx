@@ -10,6 +10,7 @@ import { StructuredData } from '@/components/StructuredData';
 import { Analytics } from '@/components/Analytics';
 import { SITE_URL, absoluteUrl, alternatesFor } from '@/lib/site';
 import './globals.css';
+import './reserva-fraunces.css';
 
 /**
  * As fontes moram no repositorio, e nao em `next/font/google`.
@@ -25,6 +26,12 @@ import './globals.css';
 const fraunces = localFont({
   variable: '--font-fraunces',
   display: 'swap',
+  // A reserva automática do Next mede a Fraunces na instância padrão do arquivo
+  // (peso 900, letra pequena) e sai 44% mais larga que o título real: ele nascia
+  // com 4 linhas e caía para 2, empurrando a tela. A reserva calibrada está em
+  // reserva-fraunces.css.
+  adjustFontFallback: false,
+  fallback: ['Fraunces Reserva', 'Georgia', 'serif'],
   src: [
     { path: './fonts/fraunces-normal.woff2', weight: '300 700', style: 'normal' },
     { path: './fonts/fraunces-italic.woff2', weight: '300 700', style: 'italic' },
