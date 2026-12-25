@@ -96,7 +96,8 @@ export const HOJE = ['Planilha', 'Um ERP', 'Papel e WhatsApp', 'Vários sistemas
 /** Mensagem do WhatsApp montada com o que a pessoa marcou. */
 export function mensagemSobMedida(problema?: string, hoje?: string): string {
   const linhas = ['Olá! Vim pelo site e quero falar sobre um sistema sob medida.'];
-  if (problema) linhas.push(`O que mais atrapalha: ${problema.toLowerCase()}.`);
+  if (problema === 'Outro') linhas.push('O que mais atrapalha não está na lista. Explico aqui na conversa.');
+  else if (problema) linhas.push(`O que mais atrapalha: ${problema.toLowerCase()}.`);
   if (hoje) linhas.push(`Hoje usamos: ${hoje === 'Um ERP' ? 'um ERP' : hoje === 'Papel e WhatsApp' ? 'papel e WhatsApp' : hoje.toLowerCase()}.`);
   return linhas.join('\n');
 }
