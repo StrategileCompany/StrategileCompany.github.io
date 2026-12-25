@@ -20,6 +20,9 @@ export function absoluteUrl(path = '/'): string {
   return `${SITE_URL}${path}`;
 }
 
+/** Rotas que só existem em português: entram no sitemap sem par em inglês. */
+export const PT_ONLY_ROUTES = ['/sistema-sob-medida/'];
+
 /** Rotas do site nas duas línguas — fonte única para sitemap e hreflang. */
 export function allRoutes(): { pt: string; en: string }[] {
   const base = ['/', '/portfolio/', '/agentes/', ...products.map((p) => `/portfolio/${p.slug}/`)];

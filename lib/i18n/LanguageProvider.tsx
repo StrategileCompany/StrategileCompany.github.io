@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useMemo, type ReactNode } from 'react';
 import { usePathname } from 'next/navigation';
+import { PT_ONLY_ROUTES } from '@/lib/site';
 import { dictionaries, type Dict, type Locale } from './dictionary';
 
 type LanguageContextValue = {
@@ -47,6 +48,8 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
     return {
       locale,
       hrefFor: (target: Locale) => {
+        // página só em português: o EN leva à home em inglês, não a um 404
+        if (target === 'en' && PT_ONLY_ROUTES.includes(bare.endsWith('/') ? bare : `${bare}/`)) return '/en/';
         if (target === 'en') return bare === '/' ? '/en/' : `/en${bare}`;
         return bare;
       },

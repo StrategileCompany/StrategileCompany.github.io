@@ -2,10 +2,11 @@
 
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { products } from '@/lib/products';
+import { SOB_MEDIDA_PATH } from '@/lib/sob-medida';
 import Link from 'next/link';
 
 export function Footer() {
-  const { t, localeHref } = useLanguage();
+  const { t, locale, localeHref } = useLanguage();
 
   return (
     <footer className="relative border-t border-bone-100/8 bg-ink-950 px-6 py-16 sm:px-10">
@@ -25,6 +26,14 @@ export function Footer() {
             >
               {t.agentes.kicker} →
             </Link>
+            {locale === 'pt' && (
+              <Link
+                href={SOB_MEDIDA_PATH}
+                className="mt-2 block w-fit text-caption text-bone-200/65 transition-colors duration-200 hover:text-bone-50"
+              >
+                Sistema sob medida →
+              </Link>
+            )}
             <div className="mt-4 flex flex-col gap-1.5">
               <a
                 href={`mailto:${t.cta.email}`}
