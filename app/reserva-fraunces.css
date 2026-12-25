@@ -1,0 +1,25 @@
+/*
+ * Reserva da Fraunces enquanto a fonte baixa. `size-adjust` calibrado pela largura
+ * do título no ar (peso 300, opsz 144), para ele ter o mesmo número de linhas antes
+ * e depois da troca. Android não tem Arial, daí a Roboto na lista.
+ */
+@font-face {
+  font-family: 'Fraunces Reserva';
+  font-style: normal;
+  font-weight: 300 700;
+  src: local('Arial'), local('Roboto'), local('Roboto-Regular');
+  size-adjust: 80.6%;
+  ascent-override: 121.3%;
+  descent-override: 31.6%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: 'Fraunces Reserva';
+  font-style: italic;
+  font-weight: 300 700;
+  src: local('Arial Italic'), local('Arial-ItalicMT'), local('Roboto Italic'), local('Roboto-Italic'), local('Arial'), local('Roboto');
+  size-adjust: 70.5%;
+  ascent-override: 138.7%;
+  descent-override: 36.2%;
+  line-gap-override: 0%;
+}
