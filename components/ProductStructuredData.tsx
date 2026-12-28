@@ -1,6 +1,7 @@
 import type { Product } from '@/lib/products';
 import type { Locale } from '@/lib/i18n/dictionary';
 import { SITE_URL, absoluteUrl, localePath } from '@/lib/site';
+import { TITULO_BUSCA } from '@/lib/titulos-busca';
 import { APPLICATION_CATEGORY } from '@/components/StructuredData';
 
 const OPERATING_SYSTEM: Record<Product['platform'], string> = {
@@ -26,7 +27,7 @@ export function ProductStructuredData({ product, locale }: { product: Product; l
       '@type': 'WebPage',
       '@id': `${pageUrl}#webpage`,
       url: pageUrl,
-      name: `${product.name} — ${product.category[locale]}`,
+      name: (isPt && TITULO_BUSCA[product.slug]) || `${product.name} — ${product.category[locale]}`,
       description: copy.essence,
       inLanguage: isPt ? 'pt-BR' : 'en',
       isPartOf: { '@id': `${SITE_URL}/#website` },
