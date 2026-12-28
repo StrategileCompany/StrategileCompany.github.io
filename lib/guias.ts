@@ -28,7 +28,6 @@ export const GUIDES: Record<string, { href: string; label: string }[]> = {
     { href: 'https://checkolino.vercel.app/quadro-de-recompensas/', label: 'Quadro de recompensas para crianças' },
   ],
   'rotina-infantil': [
-    { href: 'https://rotinainfantil.app.br/rotina-de-volta-as-aulas/', label: 'Rotina de volta às aulas em 2 semanas' },
     { href: 'https://rotinainfantil.app.br/quadro-de-rotina-para-imprimir/', label: 'Quadro de rotina para imprimir' },
   ],
 };

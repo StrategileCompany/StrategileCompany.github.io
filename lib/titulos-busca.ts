@@ -5,7 +5,8 @@
  * nos cerca de 60 caracteres que a busca mostra.
  *
  * Só entra termo que a landing sustenta. Slug sem título aqui segue com
- * "Nome — categoria". O Strategile tem rota e título próprios.
+ * "Nome — categoria". O Strategile tem rota e título próprios. TaMarkado,
+ * TantaGrana e Rotina Infantil ficam de fora por decisão do dono (28/12).
  */
 export const TITULO_BUSCA: Record<string, string> = {
   'smart-scan': 'Coletor de estoque no celular para lojas · SmartScan',
@@ -13,14 +14,11 @@ export const TITULO_BUSCA: Record<string, string> = {
   xpid: 'App de vendas e fiado para autônomos · Xpid',
   '2afinder': 'Comparador de preços para compras online · 2aFinder',
   atendalis: 'Agenda para clínicas, salões e barbearias · Atendalis',
-  tamarkado: 'Agenda para equipes, com aviso no WhatsApp · TaMarkado',
   'app-igreja': 'Sistema para igrejas: membros e tesouraria · AppIgreja',
   passland: 'Inscrição e credenciamento de eventos · passLand',
   consultoria: 'Diagnóstico financeiro para empresas · ConsultorIA',
   prumo: 'Mapeamento de processos para empresas · Prumo',
   transcribr: 'Gravar e transcrever reunião com IA · Transcribr',
   checkolino: 'App de tarefas e mesada para crianças · Checkolino',
-  'rotina-infantil': 'App de rotina visual para crianças · Rotina Infantil',
   'limpa-dever': 'Limpar atividade escolar para imprimir · Limpa Dever',
-  tantagrana: 'Controle de gastos por voz ou texto · TantaGrana',
 };
