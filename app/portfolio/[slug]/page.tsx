@@ -4,6 +4,7 @@ import { getProductBySlug, getProductSlugs } from '@/lib/products';
 import { ProductLanding } from '@/components/ProductLanding';
 import { ProductStructuredData } from '@/components/ProductStructuredData';
 import { absoluteUrl, alternatesFor, localePath } from '@/lib/site';
+import { TITULO_BUSCA } from '@/lib/titulos-busca';
 
 type Props = { params: { slug: string } };
 
@@ -19,11 +20,12 @@ export function generateMetadata({ params }: Props): Metadata {
   if (!product) return {};
 
   const path = `/portfolio/${product.slug}/`;
-  const title = `${product.name} — ${product.category.pt}`;
+  const tituloBusca = TITULO_BUSCA[product.slug];
+  const title = tituloBusca ?? `${product.name} — ${product.category.pt}`;
   const description = product.copy.pt.essence;
 
   return {
-    title,
+    title: tituloBusca ? { absolute: tituloBusca } : title,
     description,
     alternates: alternatesFor('pt', path),
     // Sem este bloco a landing herdava o og:title, og:url e og:image da home —
@@ -33,7 +35,7 @@ export function generateMetadata({ params }: Props): Metadata {
       locale: 'pt_BR',
       url: absoluteUrl(localePath('pt', path)),
       siteName: 'Strategile Company',
-      title: `${title} · Strategile Company`,
+      title: tituloBusca ?? `${title} · Strategile Company`,
       description,
       images: [{ url: '/og.png', width: 1200, height: 630, alt: `${product.name} — Strategile Company` }],
     },
