@@ -15,6 +15,8 @@ import { useEffect } from 'react';
  *   agentes            /agentes/
  *   sistema_sob_medida /sistema-sob-medida/
  *   sob_medida_comecar botões da página de sistema sob medida que levam à mensagem
+ *   automacao_processos /automacao-de-processos/
+ *   automacao_calcular botões da página de automação que levam à calculadora
  *   vitrine_agentes    vitrine externa dos agentes
  *   site_produto       botão "Conhecer" da landing do produto (data: { produto, origem })
  *   demo_strategile    toque na demonstração do Strategile (data: { produto = o que foi tocado, origem })
@@ -49,6 +51,7 @@ export function classificarClique(href: string, host: string): { nome: string; d
     if (produto) return { nome: 'abrir_produto', dados: { produto: produto[1] } };
     if (/\/agentes\/?$/.test(url.pathname)) return { nome: 'agentes' };
     if (/\/sistema-sob-medida\/?$/.test(url.pathname)) return { nome: 'sistema_sob_medida' };
+    if (/\/automacao-de-processos\/?$/.test(url.pathname)) return { nome: 'automacao_processos' };
     return null;
   }
   if (url.hostname.startsWith('agentes.')) return { nome: 'vitrine_agentes' };
