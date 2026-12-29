@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { m } from 'framer-motion';
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
+import { AUTOMACAO_PATH } from '@/lib/automacao';
 import { SOB_MEDIDA_PATH } from '@/lib/sob-medida';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -58,12 +59,20 @@ export function Capabilities() {
         </div>
 
         {locale === 'pt' && (
-          <Link
-            href={SOB_MEDIDA_PATH}
-            className="mt-8 inline-flex min-h-11 items-center gap-2 text-body text-gold-200 underline decoration-gold-200/40 underline-offset-8 transition-colors hover:text-gold-100"
-          >
-            Quando vale a pena um sistema sob medida <span aria-hidden>→</span>
-          </Link>
+          <div className="mt-8 flex flex-col items-start gap-x-10 gap-y-2 sm:flex-row sm:flex-wrap">
+            <Link
+              href={AUTOMACAO_PATH}
+              className="inline-flex min-h-11 items-center gap-2 text-body text-gold-200 underline decoration-gold-200/40 underline-offset-8 transition-colors hover:text-gold-100"
+            >
+              Calcular as horas de tarefa manual <span aria-hidden>→</span>
+            </Link>
+            <Link
+              href={SOB_MEDIDA_PATH}
+              className="inline-flex min-h-11 items-center gap-2 text-body text-gold-200 underline decoration-gold-200/40 underline-offset-8 transition-colors hover:text-gold-100"
+            >
+              Quando vale a pena um sistema sob medida <span aria-hidden>→</span>
+            </Link>
+          </div>
         )}
       </div>
     </section>
