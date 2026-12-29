@@ -10,6 +10,7 @@
 | `/portfolio/strategile` | Página de vendas do Strategile (só PT), no lugar da landing genérica: a promessa, demonstração clicável do pedido de compra, três dores, dúvidas e WhatsApp como único próximo passo. Em inglês segue a landing genérica |
 | `/en`, `/en/portfolio`, `/en/portfolio/[slug]` | O site inteiro em inglês, com URL própria e indexável |
 | `/agentes`, `/en/agentes` | [x] no ar desde 2026-09-16 (`https://www.strategilecompany.com.br/agentes/`, `/en/agentes/`) — divisão de agentes: pitch aprovado (T-019), 3 cartas estáticas sem preço (T-018), CTA único para a vitrine |
+| `/automacao-de-processos` | Página de busca (só PT) para quem procura automação de processos: calculadora de horas de tarefa manual que monta a mensagem do WhatsApp, por onde começar, quatro exemplos ligados aos produtos e dúvidas. Sem preço e sem economia prometida |
 | `/sitemap.xml`, `/robots.txt` | Gerados por `app/sitemap.ts` e `app/robots.ts` |
 | 404 | "Tela não encontrada." |
 

@@ -25,6 +25,18 @@ export function lerNumero(texto: string, max: number): number {
   return Number.isFinite(n) ? Math.min(n, max) : 0;
 }
 
+/** Custo da hora como a pessoa digita: aceita centavos, com vírgula ou ponto ("35,50"), até o limite. */
+export function limparCusto(texto: string, max: number): string {
+  const [inteiro = '', ...resto] = texto.replace(/\./g, ',').replace(/[^\d,]/g, '').split(',');
+  const limpo = resto.length > 0 ? `${inteiro || '0'},${resto.join('').slice(0, 2)}` : inteiro;
+  return lerCusto(limpo) > max ? String(max) : limpo;
+}
+
+export function lerCusto(texto: string): number {
+  const n = Number.parseFloat(texto.replace(',', '.'));
+  return Number.isFinite(n) ? n : 0;
+}
+
 export function calcular({ pessoas, minutos, custoHora }: Conta) {
   const horasDia = (pessoas * minutos) / 60;
   const horasMes = Math.round(horasDia * DIAS_UTEIS_MES);
@@ -43,14 +55,20 @@ export const TAREFAS = [
 
 const numero = (n: number) => n.toLocaleString('pt-BR');
 
+/** "63 horas por mês"; tarefa curta demais para dar 1 hora não some da conta. */
+export function horasPorMes(horasMes: number): string {
+  if (horasMes < 1) return 'menos de 1 hora por mês';
+  return `${numero(horasMes)} ${horasMes === 1 ? 'hora' : 'horas'} por mês`;
+}
+
 export function mensagemAutomacao(conta: Conta, tarefa?: string): string {
-  const { horasMes } = calcular(conta);
+  const { horasMes, horasAno } = calcular(conta);
   const linhas = ['Olá! Vim pelo site e quero automatizar uma tarefa da empresa.'];
   if (tarefa && tarefa !== 'Outra') linhas.push(`A tarefa: ${tarefa.toLowerCase()}.`);
-  if (horasMes > 0) {
+  if (horasAno > 0) {
     const quem = conta.pessoas === 1 ? '1 pessoa' : `${numero(conta.pessoas)} pessoas`;
     linhas.push(
-      `Hoje: ${quem}, ${numero(conta.minutos)} minutos por dia cada, cerca de ${numero(horasMes)} ${horasMes === 1 ? 'hora' : 'horas'} por mês.`,
+      `Hoje: ${quem}, ${numero(conta.minutos)} ${conta.minutos === 1 ? 'minuto' : 'minutos'} por dia cada, ${horasMes > 0 ? 'cerca de ' : ''}${horasPorMes(horasMes)}.`,
     );
   }
   return linhas.join('\n');
