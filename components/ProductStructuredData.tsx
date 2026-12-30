@@ -40,7 +40,8 @@ export function ProductStructuredData({ product, locale }: { product: Product; l
       name: product.name,
       description: copy.essence,
       applicationCategory: APPLICATION_CATEGORY[product.slug] ?? 'BusinessApplication',
-      operatingSystem: OPERATING_SYSTEM[product.platform],
+      // O aplicativo do SmartScan é só Android; no resto, a plataforma decide.
+      operatingSystem: product.slug === 'smart-scan' ? 'Web, Android' : OPERATING_SYSTEM[product.platform],
       url: product.site ?? pageUrl,
       ...(product.site ? { sameAs: [product.site] } : {}),
       featureList: copy.capabilities,

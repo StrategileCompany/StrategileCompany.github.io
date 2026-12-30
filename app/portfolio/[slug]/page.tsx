@@ -9,9 +9,9 @@ import { TITULO_BUSCA } from '@/lib/titulos-busca';
 type Props = { params: { slug: string } };
 
 export function generateStaticParams() {
-  // O Strategile tem página de vendas própria em app/portfolio/strategile/.
+  // Strategile e SmartScan têm página de vendas própria em app/portfolio/<slug>/.
   return getProductSlugs()
-    .filter((slug) => slug !== 'strategile')
+    .filter((slug) => slug !== 'strategile' && slug !== 'smart-scan')
     .map((slug) => ({ slug }));
 }
 
