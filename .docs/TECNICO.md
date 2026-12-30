@@ -77,6 +77,8 @@ components/ProductLanding.tsx      # landing por produto (/portfolio/[slug]), co
 app/portfolio/strategile/page.tsx  # página de vendas do Strategile; o slug sai do generateStaticParams de [slug]
 components/strategile/             # StrategilePage (servidor, sem framer) + OrderDemo (demonstração clicável)
 lib/strategile-demo.ts             # dados inventados e a conta da demonstração
+components/automacao/              # /automacao-de-processos (só PT): AutomacaoPage (servidor) + Calculadora
+lib/automacao.ts                   # texto da página, conta de horas e mensagem do WhatsApp
 components/ShaderBackdrop.tsx      # fragment shader 2D (fbm simplex, ink+gold)
 scripts/fix-lang.mjs               # pós-build: <html lang="en"> nas páginas de /en
 ```
