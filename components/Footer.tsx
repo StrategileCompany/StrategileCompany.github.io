@@ -2,6 +2,7 @@
 
 import { useLanguage } from '@/lib/i18n/LanguageProvider';
 import { products } from '@/lib/products';
+import { AUTOMACAO_PATH } from '@/lib/automacao';
 import { SOB_MEDIDA_PATH } from '@/lib/sob-medida';
 import Link from 'next/link';
 
@@ -27,12 +28,20 @@ export function Footer() {
               {t.agentes.kicker} →
             </Link>
             {locale === 'pt' && (
-              <Link
-                href={SOB_MEDIDA_PATH}
-                className="mt-2 block w-fit text-caption text-bone-200/65 transition-colors duration-200 hover:text-bone-50"
-              >
-                Sistema sob medida →
-              </Link>
+              <>
+                <Link
+                  href={SOB_MEDIDA_PATH}
+                  className="mt-2 block w-fit text-caption text-bone-200/65 transition-colors duration-200 hover:text-bone-50"
+                >
+                  Sistema sob medida →
+                </Link>
+                <Link
+                  href={AUTOMACAO_PATH}
+                  className="mt-2 block w-fit text-caption text-bone-200/65 transition-colors duration-200 hover:text-bone-50"
+                >
+                  Automação de processos →
+                </Link>
+              </>
             )}
             <div className="mt-4 flex flex-col gap-1.5">
               <a
