@@ -7,9 +7,8 @@ import {
   TAREFAS,
   calcular,
   horasPorMes,
-  lerCusto,
   lerNumero,
-  limparCusto,
+  limparNumero,
   mensagemAutomacao,
   whatsappAutomacao,
 } from '@/lib/automacao';
@@ -27,9 +26,9 @@ export function Calculadora() {
   const [tarefa, setTarefa] = useState<string>();
 
   const conta = {
-    pessoas: lerNumero(pessoas, LIMITES.pessoas),
-    minutos: lerNumero(minutos, LIMITES.minutos),
-    custoHora: lerCusto(custo),
+    pessoas: lerNumero(pessoas),
+    minutos: lerNumero(minutos),
+    custoHora: lerNumero(custo),
   };
   const { horasMes, horasAno, custoAno } = calcular(conta);
 
@@ -63,14 +62,16 @@ export function Calculadora() {
       <div className="mt-8 grid gap-5 sm:grid-cols-3">
         <Campo rotulo="Pessoas nessa tarefa" valor={pessoas} aoMudar={setPessoas} max={LIMITES.pessoas} />
         <Campo rotulo="Minutos por dia, cada" valor={minutos} aoMudar={setMinutos} max={LIMITES.minutos} />
-        <Campo rotulo="Custo da hora em R$ (opcional)" valor={custo} aoMudar={setCusto} max={LIMITES.custoHora} centavos />
+        <Campo rotulo="Custo da hora em R$ (opcional)" valor={custo} aoMudar={setCusto} max={LIMITES.custoHora} />
       </div>
 
       <div aria-live="polite" className="mt-8 border-t border-bone-100/12 pt-6">
         {horasAno > 0 ? (
           <>
             <p className="text-body text-bone-200/75">Essa tarefa ocupa hoje cerca de</p>
-            <p className="mt-1 font-display text-h2 font-light text-gold-200">{numero(horasAno)} horas por ano</p>
+            <p className="mt-1 font-display text-h2 font-light text-gold-200">
+              {numero(horasAno)} {horasAno === 1 ? 'hora' : 'horas'} por ano
+            </p>
             <p className="mt-2 text-body text-bone-100/85">
               {horasMes === 0 ? 'Dá' : horasMes === 1 ? 'É' : 'São'} {horasPorMes(horasMes)}
               {custoAno > 0 && <>, ou R$&nbsp;{numero(custoAno)} por ano em tempo de equipe</>}.
@@ -105,13 +106,11 @@ function Campo({
   valor,
   aoMudar,
   max,
-  centavos = false,
 }: {
   rotulo: string;
   valor: string;
   aoMudar: (valor: string) => void;
   max: number;
-  centavos?: boolean;
 }) {
   const id = useId();
   return (
@@ -121,17 +120,10 @@ function Campo({
       </label>
       <input
         id={id}
-        inputMode={centavos ? 'decimal' : 'numeric'}
+        inputMode="decimal"
         autoComplete="off"
         value={valor}
-        onChange={(e) => {
-          if (centavos) {
-            aoMudar(limparCusto(e.target.value, max));
-            return;
-          }
-          const limpo = e.target.value.replace(/\D/g, '');
-          aoMudar(limpo === '' ? '' : String(lerNumero(limpo, max)));
-        }}
+        onChange={(e) => aoMudar(limparNumero(e.target.value, max))}
         className="min-h-13 w-full rounded-2xl border border-bone-100/20 bg-ink-950 px-4 text-body-lg text-bone-50 focus:border-gold-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-300/60"
       />
     </div>

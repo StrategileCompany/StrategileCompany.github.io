@@ -19,22 +19,20 @@ export type Conta = { pessoas: number; minutos: number; custoHora: number };
 
 export const LIMITES = { pessoas: 500, minutos: 600, custoHora: 1000 } as const;
 
-/** Texto digitado vira número inteiro dentro do limite; vazio ou inválido vira 0. */
-export function lerNumero(texto: string, max: number): number {
-  const n = Number.parseInt(texto.replace(/\D/g, ''), 10);
-  return Number.isFinite(n) ? Math.min(n, max) : 0;
-}
-
-/** Custo da hora como a pessoa digita: aceita centavos, com vírgula ou ponto ("35,50"), até o limite. */
-export function limparCusto(texto: string, max: number): string {
-  const [inteiro = '', ...resto] = texto.replace(/\./g, ',').replace(/[^\d,]/g, '').split(',');
-  const limpo = resto.length > 0 ? `${inteiro || '0'},${resto.join('').slice(0, 2)}` : inteiro;
-  return lerCusto(limpo) > max ? String(max) : limpo;
-}
-
-export function lerCusto(texto: string): number {
-  const n = Number.parseFloat(texto.replace(',', '.'));
+/** Número como se escreve no Brasil: "7,5", "35.50", "1.000" e "1.234,50". Vazio ou inválido vira 0. */
+export function lerNumero(texto: string): number {
+  const comMilhar = texto.includes(',') || /^\d{1,3}(\.\d{3})+$/.test(texto);
+  const n = Number.parseFloat((comMilhar ? texto.replace(/\./g, '') : texto).replace(',', '.'));
   return Number.isFinite(n) ? n : 0;
+}
+
+/**
+ * O campo guarda o que a pessoa digitou, sem letra nem zero à esquerda, até o
+ * limite. A vírgula fica: apagada, ela transformaria "1,5" em 15.
+ */
+export function limparNumero(texto: string, max: number): string {
+  const limpo = texto.replace(/[^\d.,]/g, '').replace(/^0+(?=\d)/, '');
+  return lerNumero(limpo) > max ? String(max) : limpo;
 }
 
 export function calcular({ pessoas, minutos, custoHora }: Conta) {
@@ -66,10 +64,9 @@ export function mensagemAutomacao(conta: Conta, tarefa?: string): string {
   const linhas = ['Olá! Vim pelo site e quero automatizar uma tarefa da empresa.'];
   if (tarefa && tarefa !== 'Outra') linhas.push(`A tarefa: ${tarefa.toLowerCase()}.`);
   if (horasAno > 0) {
-    const quem = conta.pessoas === 1 ? '1 pessoa' : `${numero(conta.pessoas)} pessoas`;
-    linhas.push(
-      `Hoje: ${quem}, ${numero(conta.minutos)} ${conta.minutos === 1 ? 'minuto' : 'minutos'} por dia cada, ${horasMes > 0 ? 'cerca de ' : ''}${horasPorMes(horasMes)}.`,
-    );
+    const quem = `${numero(conta.pessoas)} ${conta.pessoas < 2 ? 'pessoa' : 'pessoas'}`;
+    const tempo = `${numero(conta.minutos)} ${conta.minutos < 2 ? 'minuto' : 'minutos'} por dia${conta.pessoas > 1 ? ' cada' : ''}`;
+    linhas.push(`Hoje: ${quem}, ${tempo}, ${horasMes > 0 ? 'cerca de ' : ''}${horasPorMes(horasMes)}.`);
   }
   return linhas.join('\n');
 }
