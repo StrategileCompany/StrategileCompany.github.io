@@ -59,18 +59,22 @@ export function Capabilities() {
         </div>
 
         {locale === 'pt' && (
-          <div className="mt-8 flex flex-col items-start gap-x-10 gap-y-2 sm:flex-row sm:flex-wrap">
+          <div className="mt-8 flex flex-col items-start gap-x-10 gap-y-4 sm:flex-row sm:flex-wrap">
             <Link
               href={AUTOMACAO_PATH}
-              className="inline-flex min-h-11 items-center gap-2 text-body text-gold-200 underline decoration-gold-200/40 underline-offset-8 transition-colors hover:text-gold-100"
+              className="inline-flex min-h-11 items-center text-body text-gold-200 underline decoration-gold-200/40 underline-offset-8 transition-colors hover:text-gold-100"
             >
-              Calcular as horas de tarefa manual <span aria-hidden>→</span>
+              <span>
+                Calcular as horas de tarefa manual&nbsp;<span aria-hidden>→</span>
+              </span>
             </Link>
             <Link
               href={SOB_MEDIDA_PATH}
-              className="inline-flex min-h-11 items-center gap-2 text-body text-gold-200 underline decoration-gold-200/40 underline-offset-8 transition-colors hover:text-gold-100"
+              className="inline-flex min-h-11 items-center text-body text-gold-200 underline decoration-gold-200/40 underline-offset-8 transition-colors hover:text-gold-100"
             >
-              Quando vale a pena um sistema sob medida <span aria-hidden>→</span>
+              <span>
+                Quando vale a pena um sistema sob medida&nbsp;<span aria-hidden>→</span>
+              </span>
             </Link>
           </div>
         )}
