@@ -35,13 +35,17 @@ export function fecharCulto(c: Culto) {
   };
 }
 
-/** Como no aplicativo do banco: cada algarismo entra pela direita, a partir dos centavos. */
+/**
+ * Como no aplicativo do banco: cada algarismo entra pela direita, a partir dos
+ * centavos. Cheio (999.999,99), o campo ignora o que vier depois; cortar pela
+ * esquerda trocaria o valor sem avisar.
+ */
 export function lerCentavos(texto: string): number {
-  return Number(texto.replace(/\D/g, '').slice(-9)) || 0;
+  return Number(texto.replace(/\D/g, '').replace(/^0+/, '').slice(0, 8)) || 0;
 }
 
 export function semSimbolo(centavos: number): string {
   return (centavos / 100).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
-export const reais = (centavos: number) => `R$ ${semSimbolo(centavos)}`;
+export const reais = (centavos: number) => `R$\u00a0${semSimbolo(centavos)}`;

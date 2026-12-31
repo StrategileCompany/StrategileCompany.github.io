@@ -33,7 +33,7 @@ export function CultoDemo() {
         {['Dízimos', 'Ofertas'].map((grupo) => (
           <fieldset key={grupo} className="mt-5">
             <legend className="text-body font-medium text-ink-950">{grupo}</legend>
-            <div className="mt-2 grid gap-3 min-[360px]:grid-cols-2">
+            <div className="mt-2 grid gap-3 min-[380px]:grid-cols-2">
               {CAMPOS.filter((c) => c.grupo === grupo).map(({ id, forma }) => (
                 <label key={id} className="block min-w-0 text-body-sm text-ink-500">
                   {forma}
@@ -53,7 +53,7 @@ export function CultoDemo() {
                         const valor = lerCentavos(e.target.value);
                         setCulto((atual) => ({ ...atual, [id]: valor }));
                       }}
-                      className="w-full min-w-0 bg-transparent py-3 text-right text-body tabular-nums text-ink-950 outline-none"
+                      className="w-full min-w-0 bg-transparent py-3 text-right text-body tabular-nums text-ink-950 outline-none focus-visible:ring-0 focus-visible:ring-offset-0"
                     />
                   </span>
                 </label>
@@ -65,7 +65,7 @@ export function CultoDemo() {
 
       <div className="bg-bone-200 px-5 py-6 sm:px-8">
         <p className="text-body-sm text-ink-500">Entrou neste culto</p>
-        <p aria-live="polite" className="mt-1 break-words text-[2rem] font-medium leading-tight tracking-tight tabular-nums text-ink-950">
+        <p aria-live="polite" className="mt-1 break-words text-[1.75rem] font-medium leading-tight min-[380px]:text-[2rem] tracking-tight tabular-nums text-ink-950">
           {reais(conta.total)}
         </p>
         <dl className="mt-4">
