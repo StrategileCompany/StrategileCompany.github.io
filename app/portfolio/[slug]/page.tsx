@@ -3,6 +3,8 @@ import { notFound } from 'next/navigation';
 import { getProductBySlug, getProductSlugs } from '@/lib/products';
 import { ProductLanding } from '@/components/ProductLanding';
 import { ProductStructuredData } from '@/components/ProductStructuredData';
+import { AppIgrejaPage } from '@/components/appigreja/AppIgrejaPage';
+import { DESCRICAO_APPIGREJA } from '@/lib/appigreja-venda';
 import { absoluteUrl, alternatesFor, localePath } from '@/lib/site';
 import { TITULO_BUSCA } from '@/lib/titulos-busca';
 
@@ -22,7 +24,7 @@ export function generateMetadata({ params }: Props): Metadata {
   const path = `/portfolio/${product.slug}/`;
   const tituloBusca = TITULO_BUSCA[product.slug];
   const title = tituloBusca ?? `${product.name} — ${product.category.pt}`;
-  const description = product.copy.pt.essence;
+  const description = product.slug === 'app-igreja' ? DESCRICAO_APPIGREJA : product.copy.pt.essence;
 
   return {
     title: tituloBusca ? { absolute: tituloBusca } : title,
@@ -54,7 +56,8 @@ export default function ProductPage({ params }: Props) {
   return (
     <>
       <ProductStructuredData product={product} locale="pt" />
-      <ProductLanding product={product} />
+      {/* O AppIgreja tem página de vendas em português; em inglês segue a landing comum. */}
+      {product.slug === 'app-igreja' ? <AppIgrejaPage /> : <ProductLanding product={product} />}
     </>
   );
 }
