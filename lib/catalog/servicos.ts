@@ -47,7 +47,7 @@ export const servicos: Product[] = [
       },
     },
     stack: ['Next.js', 'TypeScript', 'PostgreSQL', 'PWA', 'Vosk'],
-    site: 'https://agenda.blackfindr.com.br/',
+    site: 'https://atendalis.blackfindr.com.br/',
   },
   {
     slug: 'tamarkado',
@@ -333,7 +333,7 @@ export const servicos: Product[] = [
     slug: 'transcribr',
     name: 'Transcribr',
     category: { pt: 'Gravação e transcrição com IA', en: 'AI recording & transcription' },
-    platform: 'web',
+    platform: 'hybrid',
     status: 'production',
     accent: '#E2A03F',
     iconGradient: ['#F6F3ED', '#DED7C8'],
@@ -342,15 +342,15 @@ export const servicos: Product[] = [
         tagline: 'A reunião acabou e a ata está pronta.',
         audience: 'quem faz reunião, entrevista ou atendimento e precisa do registro',
         essence:
-          'Grave pelo navegador do celular ou do computador e receba a transcrição, o resumo, as decisões e as tarefas com responsável.',
+          'Grave pelo app no celular ou pelo navegador e receba a transcrição, o resumo, as decisões e as tarefas com responsável.',
         description: [
-          'Abra a página, toque em gravar e preste atenção na conversa. Não há aplicativo para instalar nem aparelho para comprar. Se algo importante for dito, um toque marca o momento.',
+          'Use o app no Android ou no iPhone, ou grave pelo navegador do computador, sem comprar aparelho nenhum. Toque em gravar e preste atenção na conversa. Se algo importante for dito, um toque marca o momento.',
           'Quando você encerra, os documentos já estão montados: o que foi dito, o que foi decidido e quem ficou de fazer o quê. Serve para reunião, chamada, entrevista ou aula.',
         ],
         capabilities: [
-          'Duas horas de reunião gravadas direto no navegador',
+          'App para Android e iPhone, e gravação pelo navegador',
           'Transcrição, resumo, decisões e tarefas ao encerrar',
-          'Nada para instalar, no celular ou no computador',
+          '3 horas de transcrição grátis para começar, sem cartão',
         ],
         fact: 'A cada quinze segundos o trecho gravado já sobe para o servidor — se a conexão cair, a bateria acabar ou a aba fechar, o que já foi dito continua salvo.',
         ask: 'Olá! Vim pelo site e quero saber mais sobre o Transcribr.',
@@ -359,15 +359,15 @@ export const servicos: Product[] = [
         tagline: 'The meeting is over and the minutes are ready.',
         audience: 'people who run meetings, interviews or appointments and need a record',
         essence:
-          'Record in the browser on your phone or computer and get the transcript, summary, decisions and tasks with an owner.',
+          'Record with the phone app or in the browser and get the transcript, summary, decisions and tasks with an owner.',
         description: [
-          'Open the page, tap record and pay attention to the conversation. There is no app to install and no device to buy. If something important is said, one tap marks the moment.',
+          'Use the app on Android or iPhone, or record in your computer browser, with no device to buy. Tap record and pay attention to the conversation. If something important is said, one tap marks the moment.',
           'When you stop, the documents are ready: what was said, what was decided and who will do what. It works for meetings, calls, interviews or classes.',
         ],
         capabilities: [
-          'Two-hour meetings recorded straight in the browser',
+          'Android and iPhone apps, plus recording in the browser',
           'Transcript, summary, decisions and tasks when you stop',
-          'Nothing to install, on phone or computer',
+          '3 free hours of transcription to start, no card needed',
         ],
         fact: 'Every fifteen seconds the recorded chunk is already on the server — if the connection drops, the battery dies or the tab closes, what was said stays saved.',
         ask: 'Hi! I came from the site and would like to know more about Transcribr.',

@@ -7,15 +7,22 @@
  */
 export const GUIDES: Record<string, { href: string; label: string }[]> = {
   atendalis: [
-    { href: 'https://agenda.blackfindr.com.br/dentistas', label: 'Agenda para consultório odontológico' },
-    { href: 'https://agenda.blackfindr.com.br/saloes', label: 'Agenda para salão de beleza com equipe' },
-    { href: 'https://agenda.blackfindr.com.br/barbearias', label: 'Agenda e fila para barbearia' },
+    { href: 'https://atendalis.blackfindr.com.br/clinicas', label: 'Agenda para clínica com recepção' },
+    { href: 'https://atendalis.blackfindr.com.br/dentistas', label: 'Agenda para consultório odontológico' },
+    { href: 'https://atendalis.blackfindr.com.br/estetica', label: 'Agenda para clínica de estética' },
+    { href: 'https://atendalis.blackfindr.com.br/saloes', label: 'Agenda para salão de beleza com equipe' },
+    { href: 'https://atendalis.blackfindr.com.br/manicures', label: 'Agenda para manicure e nail designer' },
+    { href: 'https://atendalis.blackfindr.com.br/sobrancelhas', label: 'Agenda para sobrancelhas e cílios' },
+    { href: 'https://atendalis.blackfindr.com.br/maquiadoras', label: 'Agenda para maquiadora' },
+    { href: 'https://atendalis.blackfindr.com.br/depilacao', label: 'Agenda e fila para depilação' },
+    { href: 'https://atendalis.blackfindr.com.br/barbearias', label: 'Agenda e fila para barbearia' },
   ],
   transcribr: [
     { href: 'https://aitranscribr.com/gravador-de-reuniao', label: 'Gravador de reunião com IA' },
     { href: 'https://aitranscribr.com/transcrever-reuniao', label: 'Como transcrever uma reunião' },
     { href: 'https://aitranscribr.com/gerador-de-ata', label: 'Gerador de ata grátis, em Word ou PDF' },
     { href: 'https://aitranscribr.com/ata-de-reuniao', label: 'Ata de reunião pronta' },
+    { href: 'https://aitranscribr.com/ata-de-assembleia', label: 'Ata de assembleia de condomínio' },
     { href: 'https://aitranscribr.com/transcrever-audio-em-texto', label: 'Transcrever áudio em texto' },
     { href: 'https://aitranscribr.com/transcrever-aula', label: 'Transcrever aula' },
     { href: 'https://aitranscribr.com/transcrever-entrevista', label: 'Transcrever entrevista' },
